@@ -138,8 +138,31 @@ with black edges and hardware.
 - `drawing.json` → `out/drawing-{panels,sides,plate}.{svg,pdf,png}`: shop drawings in inches.
 - `sendcutsend/plate_dxf.py` writes `sendcutsend/vn002-track-plate.dxf` (true circles; holes at
   SendCutSend's #6 countersink pilot, 0.164″). It mirrors the plate parameters in the script by
-  hand: change both together.
+  hand: change both together. With `--slot-allow`/`--marks`/`--coupon` it writes the plasma files
+  below; `./build.sh` regenerates all of them.
+- `plasma/vn002-track-plate{,.r12}.dxf`, `plasma/vn002-coupon{,.r12}.dxf`: for our own plasma table
+  (see Plasma). The `.r12.dxf` is the checked copy for CAM.
 - `out/desk-iso.png`, `out/hang-iso.png`: desk and hanging positions.
+
+## Plasma (our table, instead of SendCutSend)
+Plasma can't hold the slot fit (0.15 mm clearance on the ⅜″ pin; a hobby plasma is about ±0.5 mm,
+with a slight bevel on aluminium) or cut a #6 pilot in 0.190″ plate. So the plasma file is a rough cut:
+- **Slots 1 mm narrow** (`--slot-allow 0.5`: 0.5 mm per side, cut 8.67 mm against 9.67 mm finished),
+  then filed or routed (Shaper) to the pin. The curve insert's edge is a slot edge too: finish it as well.
+- **Screw holes are ETCH marks** (1 mm circles): CAM marks them (low current or a bare pierce), or
+  turn the layer off and lay out from the drawing. Drill the pilot (#20, 0.161″, or #19, 0.166″) and
+  countersink 82° to 0.307″, deep enough that the heads sit at or below the face (the rails slide over them).
+- Kerf is CAM's job (decision #8 in `projects/plasma-cutter/decisions.md`); the drawing is not offset.
+- **Cut the coupon first** (`plasma/vn002-coupon.r12.dxf`, 4 × 3 in, same 0.190″ 6061):
+  slot A (1 dot) is drawn at the finished 9.67 mm, so it shows the table's real accuracy;
+  slot B (2 dots) is the plate's rough slot, to see how much is left to finish and how long it takes;
+  slot C is the drop slot, open through the edge, with the plate's 0.56″ screw strip and two marks:
+  check the strip for heat warp and that a drilled, countersunk #6 still leaves wall either side.
+  Measure A and B with calipers and the pin, then set `--slot-allow` from the result (more if B
+  comes out ragged or tapered, less if A is already close) before cutting the plates.
+- On the plates, cut inside features first (CAM does by layer), and the long 0.56″ strip beside the
+  drop slot last and with time to cool: it is 13″ long and held at one end, the likeliest to warp.
+- No anodize: bare 6061 is fine for the pins (keep it unwaxed); deburr every edge the rails or pins touch.
 
 ## Checks
 - v1 against the Onshape BOM (660 kg/m³): front/aft 4943.0 g (Onshape 4943.0), shelf 2135.4
@@ -166,3 +189,6 @@ with black edges and hardware.
 - 2026-11-08: v5: hang from the end of the slide (highest: 16¼–29¾″); the curve crosses between
   the tracks and leaves a separate quarter-round insert. 24 screws per plate set. Shop drawings.
   Not yet ordered or cut.
+- 2026-11-16: plasma files for our own table: 1 mm-narrow slots to finish by hand, screw holes as
+  ETCH marks to drill, and a 4 × 3 in test coupon. Both pass `check_dxf.py` at 4.83 mm. Not cut
+  yet (the table isn't built).

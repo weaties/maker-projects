@@ -7,3 +7,5 @@
 *.sc
 # Sliced for one particular printer: rebuild with tools/bambu/slice.py
 *.gcode.3mf
+# SolidCraft desktop app: lock file while a design is open
+.~*.lock

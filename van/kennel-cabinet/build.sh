@@ -26,4 +26,14 @@ if [[ -f plasma.json ]]; then
   for f in plasma/*.dxf; do [[ "$f" == *.r12.dxf ]] && continue
     uv run -q "$HUB/tools/plasma/check_dxf.py" "$f" --thickness "$PLASMA_T" --out "${f%.dxf}.r12.dxf"; done
 fi
+# track plate: SendCutSend (finished sizes) and our plasma table (rough cut + coupon); see README
+if [[ -f sendcutsend/plate_dxf.py ]]; then
+  PY=(env PYTHONHASHSEED=0 uv run -q --with ezdxf --with shapely sendcutsend/plate_dxf.py)  # fixed seed: ezdxf object order
+  "${PY[@]}" sendcutsend/vn002-track-plate.dxf >/dev/null
+  mkdir -p plasma
+  "${PY[@]}" plasma/vn002-track-plate.dxf --slot-allow 0.5 --marks >/dev/null
+  "${PY[@]}" plasma/vn002-coupon.dxf --slot-allow 0.5 --coupon >/dev/null
+  for f in plasma/vn002-track-plate plasma/vn002-coupon; do
+    uv run -q "$HUB/tools/plasma/check_dxf.py" "$f.dxf" --thickness 4.83 --out "$f.r12.dxf" | grep -v INFO; done
+fi
 echo done
