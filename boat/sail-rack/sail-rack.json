@@ -1,0 +1,2606 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "GW",
+    "expression": "24 ft",
+    "comment": "garage inside width, X. ASSUMED: measure"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "GD",
+    "expression": "24 ft",
+    "comment": "garage inside depth, Y (door wall at -GD/2). ASSUMED: measure"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "GH",
+    "expression": "9 ft",
+    "comment": "floor to underside of the ceiling joists / truss chords"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "door_w",
+    "expression": "16 ft",
+    "comment": "garage door width, centred. ASSUMED single 16 ft sectional"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "door_h",
+    "expression": "7 ft",
+    "comment": "garage door height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall_t",
+    "expression": "4.5 in",
+    "comment": "wall thickness (display only)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rack_W",
+    "expression": "40 in",
+    "comment": "rack outside width over the side frames, X"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rack_L",
+    "expression": "18.5 ft",
+    "comment": "rack outside length, Y (needs a 20 ft 2x4 for each rail, or a splice)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rack_H",
+    "expression": "28 in",
+    "comment": "rack outside height, bottom rail to top rail"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall_gap",
+    "expression": "2 in",
+    "comment": "side wall to the rack's outer side frame"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "back_gap",
+    "expression": "6 in",
+    "comment": "back wall to the rack's hinge end"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "top_gap",
+    "expression": "2 in",
+    "comment": "rack top below the joists (strongbacks + hinge brackets live here)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lt",
+    "expression": "1.5 in",
+    "comment": "2x lumber thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lw",
+    "expression": "3.5 in",
+    "comment": "2x4 width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "st",
+    "expression": "0.75 in",
+    "comment": "1x board thickness (floor slats, diagonals, end gate)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tube_d",
+    "expression": "12 in",
+    "comment": "rolled sail tube diameter. ASSUMED: measure the fattest bag"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tube_L",
+    "expression": "185 in",
+    "comment": "rolled sail tube length (~15.4 ft). ASSUMED: measure the longest bag"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tilt",
+    "expression": "0 deg",
+    "comment": "rack angle: 0 = stowed against the ceiling, 9 deg = lowered for loading"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xo",
+    "expression": "GW/2 - wall_gap",
+    "comment": "rack outer (wall side) face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xi",
+    "expression": "xo - rack_W",
+    "comment": "rack inner (garage side) face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yb",
+    "expression": "GD/2 - back_gap",
+    "comment": "rack hinge end"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yf",
+    "expression": "yb - rack_L",
+    "comment": "rack free (loading) end"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zt",
+    "expression": "GH - top_gap",
+    "comment": "rack top"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zb",
+    "expression": "zt - rack_H",
+    "comment": "rack bottom (headroom under it, stowed)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hy",
+    "expression": "yb - 2 in",
+    "comment": "hinge pin Y"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hz",
+    "expression": "zt - lw/2",
+    "comment": "hinge pin Z (through the top rails)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pp",
+    "expression": "(rack_L - lw)/5",
+    "comment": "post pitch, 5 bays per side"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z0",
+    "expression": "zb + lw + st",
+    "comment": "tray floor (top of slats)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xa",
+    "expression": "xi + lt",
+    "comment": "inside of the inner side frame"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xb",
+    "expression": "xo - lt",
+    "comment": "inside of the outer side frame"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dang",
+    "expression": "atan((rack_H - lw)/pp)",
+    "comment": "diagonal brace angle"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dlen",
+    "expression": "sqrt(pp^2 + (rack_H - lw)^2) - lw",
+    "comment": "diagonal brace length"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "rack_L",
+    "height": "lw",
+    "corner": [
+     "xb",
+     "yf",
+     "zt - lw"
+    ],
+    "name": "Top rail Out",
+    "body_name": "Top rail Out"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "rack_L",
+    "height": "lw",
+    "corner": [
+     "xb",
+     "yf",
+     "zb"
+    ],
+    "name": "Bottom rail Out",
+    "body_name": "Bottom rail Out"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "lw",
+    "height": "rack_H - 2*lw",
+    "corner": [
+     "xb",
+     "yf + 0*pp",
+     "zb + lw"
+    ],
+    "name": "Post Out 1",
+    "body_name": "Post Out 1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "lw",
+    "height": "rack_H - 2*lw",
+    "corner": [
+     "xb",
+     "yf + 1*pp",
+     "zb + lw"
+    ],
+    "name": "Post Out 2",
+    "body_name": "Post Out 2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "lw",
+    "height": "rack_H - 2*lw",
+    "corner": [
+     "xb",
+     "yf + 2*pp",
+     "zb + lw"
+    ],
+    "name": "Post Out 3",
+    "body_name": "Post Out 3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "lw",
+    "height": "rack_H - 2*lw",
+    "corner": [
+     "xb",
+     "yf + 3*pp",
+     "zb + lw"
+    ],
+    "name": "Post Out 4",
+    "body_name": "Post Out 4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "lw",
+    "height": "rack_H - 2*lw",
+    "corner": [
+     "xb",
+     "yf + 4*pp",
+     "zb + lw"
+    ],
+    "name": "Post Out 5",
+    "body_name": "Post Out 5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "lw",
+    "height": "rack_H - 2*lw",
+    "corner": [
+     "xb",
+     "yf + 5*pp",
+     "zb + lw"
+    ],
+    "name": "Post Out 6",
+    "body_name": "Post Out 6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "st",
+    "width": "dlen",
+    "height": "lw",
+    "corner": [
+     "xo",
+     "yf + lw/2 + 0*pp + pp/2 - dlen/2",
+     "zb + rack_H/2 - lw/2"
+    ],
+    "name": "Brace Out 1",
+    "body_name": "Brace Out 1"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Brace Out 1"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "dang",
+    "origin": [
+     0,
+     "yf + lw/2 + 0*pp + pp/2",
+     "zb + rack_H/2"
+    ],
+    "name": "Brace Out 1 angle"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "st",
+    "width": "dlen",
+    "height": "lw",
+    "corner": [
+     "xo",
+     "yf + lw/2 + 1*pp + pp/2 - dlen/2",
+     "zb + rack_H/2 - lw/2"
+    ],
+    "name": "Brace Out 2",
+    "body_name": "Brace Out 2"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Brace Out 2"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-dang",
+    "origin": [
+     0,
+     "yf + lw/2 + 1*pp + pp/2",
+     "zb + rack_H/2"
+    ],
+    "name": "Brace Out 2 angle"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "st",
+    "width": "dlen",
+    "height": "lw",
+    "corner": [
+     "xo",
+     "yf + lw/2 + 2*pp + pp/2 - dlen/2",
+     "zb + rack_H/2 - lw/2"
+    ],
+    "name": "Brace Out 3",
+    "body_name": "Brace Out 3"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Brace Out 3"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "dang",
+    "origin": [
+     0,
+     "yf + lw/2 + 2*pp + pp/2",
+     "zb + rack_H/2"
+    ],
+    "name": "Brace Out 3 angle"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "st",
+    "width": "dlen",
+    "height": "lw",
+    "corner": [
+     "xo",
+     "yf + lw/2 + 3*pp + pp/2 - dlen/2",
+     "zb + rack_H/2 - lw/2"
+    ],
+    "name": "Brace Out 4",
+    "body_name": "Brace Out 4"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Brace Out 4"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-dang",
+    "origin": [
+     0,
+     "yf + lw/2 + 3*pp + pp/2",
+     "zb + rack_H/2"
+    ],
+    "name": "Brace Out 4 angle"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "st",
+    "width": "dlen",
+    "height": "lw",
+    "corner": [
+     "xo",
+     "yf + lw/2 + 4*pp + pp/2 - dlen/2",
+     "zb + rack_H/2 - lw/2"
+    ],
+    "name": "Brace Out 5",
+    "body_name": "Brace Out 5"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Brace Out 5"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "dang",
+    "origin": [
+     0,
+     "yf + lw/2 + 4*pp + pp/2",
+     "zb + rack_H/2"
+    ],
+    "name": "Brace Out 5 angle"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "rack_L",
+    "height": "lw",
+    "corner": [
+     "xi",
+     "yf",
+     "zt - lw"
+    ],
+    "name": "Top rail In",
+    "body_name": "Top rail In"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "rack_L",
+    "height": "lw",
+    "corner": [
+     "xi",
+     "yf",
+     "zb"
+    ],
+    "name": "Bottom rail In",
+    "body_name": "Bottom rail In"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "lw",
+    "height": "rack_H - 2*lw",
+    "corner": [
+     "xi",
+     "yf + 0*pp",
+     "zb + lw"
+    ],
+    "name": "Post In 1",
+    "body_name": "Post In 1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "lw",
+    "height": "rack_H - 2*lw",
+    "corner": [
+     "xi",
+     "yf + 1*pp",
+     "zb + lw"
+    ],
+    "name": "Post In 2",
+    "body_name": "Post In 2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "lw",
+    "height": "rack_H - 2*lw",
+    "corner": [
+     "xi",
+     "yf + 2*pp",
+     "zb + lw"
+    ],
+    "name": "Post In 3",
+    "body_name": "Post In 3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "lw",
+    "height": "rack_H - 2*lw",
+    "corner": [
+     "xi",
+     "yf + 3*pp",
+     "zb + lw"
+    ],
+    "name": "Post In 4",
+    "body_name": "Post In 4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "lw",
+    "height": "rack_H - 2*lw",
+    "corner": [
+     "xi",
+     "yf + 4*pp",
+     "zb + lw"
+    ],
+    "name": "Post In 5",
+    "body_name": "Post In 5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "lw",
+    "height": "rack_H - 2*lw",
+    "corner": [
+     "xi",
+     "yf + 5*pp",
+     "zb + lw"
+    ],
+    "name": "Post In 6",
+    "body_name": "Post In 6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "st",
+    "width": "dlen",
+    "height": "lw",
+    "corner": [
+     "xi - st",
+     "yf + lw/2 + 0*pp + pp/2 - dlen/2",
+     "zb + rack_H/2 - lw/2"
+    ],
+    "name": "Brace In 1",
+    "body_name": "Brace In 1"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Brace In 1"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "dang",
+    "origin": [
+     0,
+     "yf + lw/2 + 0*pp + pp/2",
+     "zb + rack_H/2"
+    ],
+    "name": "Brace In 1 angle"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "st",
+    "width": "dlen",
+    "height": "lw",
+    "corner": [
+     "xi - st",
+     "yf + lw/2 + 1*pp + pp/2 - dlen/2",
+     "zb + rack_H/2 - lw/2"
+    ],
+    "name": "Brace In 2",
+    "body_name": "Brace In 2"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Brace In 2"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-dang",
+    "origin": [
+     0,
+     "yf + lw/2 + 1*pp + pp/2",
+     "zb + rack_H/2"
+    ],
+    "name": "Brace In 2 angle"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "st",
+    "width": "dlen",
+    "height": "lw",
+    "corner": [
+     "xi - st",
+     "yf + lw/2 + 2*pp + pp/2 - dlen/2",
+     "zb + rack_H/2 - lw/2"
+    ],
+    "name": "Brace In 3",
+    "body_name": "Brace In 3"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Brace In 3"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "dang",
+    "origin": [
+     0,
+     "yf + lw/2 + 2*pp + pp/2",
+     "zb + rack_H/2"
+    ],
+    "name": "Brace In 3 angle"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "st",
+    "width": "dlen",
+    "height": "lw",
+    "corner": [
+     "xi - st",
+     "yf + lw/2 + 3*pp + pp/2 - dlen/2",
+     "zb + rack_H/2 - lw/2"
+    ],
+    "name": "Brace In 4",
+    "body_name": "Brace In 4"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Brace In 4"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-dang",
+    "origin": [
+     0,
+     "yf + lw/2 + 3*pp + pp/2",
+     "zb + rack_H/2"
+    ],
+    "name": "Brace In 4 angle"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "st",
+    "width": "dlen",
+    "height": "lw",
+    "corner": [
+     "xi - st",
+     "yf + lw/2 + 4*pp + pp/2 - dlen/2",
+     "zb + rack_H/2 - lw/2"
+    ],
+    "name": "Brace In 5",
+    "body_name": "Brace In 5"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Brace In 5"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "dang",
+    "origin": [
+     0,
+     "yf + lw/2 + 4*pp + pp/2",
+     "zb + rack_H/2"
+    ],
+    "name": "Brace In 5 angle"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rack_W - 2*lt",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "xa",
+     "yf + 0*pp + (lw - lt)/2",
+     "zb"
+    ],
+    "name": "Floor joist 1",
+    "body_name": "Floor joist 1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rack_W - 2*lt",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "xa",
+     "yf + 1*pp + (lw - lt)/2",
+     "zb"
+    ],
+    "name": "Floor joist 2",
+    "body_name": "Floor joist 2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rack_W - 2*lt",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "xa",
+     "yf + 2*pp + (lw - lt)/2",
+     "zb"
+    ],
+    "name": "Floor joist 3",
+    "body_name": "Floor joist 3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rack_W - 2*lt",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "xa",
+     "yf + 3*pp + (lw - lt)/2",
+     "zb"
+    ],
+    "name": "Floor joist 4",
+    "body_name": "Floor joist 4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rack_W - 2*lt",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "xa",
+     "yf + 4*pp + (lw - lt)/2",
+     "zb"
+    ],
+    "name": "Floor joist 5",
+    "body_name": "Floor joist 5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rack_W - 2*lt",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "xa",
+     "yf + 5*pp + (lw - lt)/2",
+     "zb"
+    ],
+    "name": "Floor joist 6",
+    "body_name": "Floor joist 6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rack_W - 2*lt",
+    "width": "lw",
+    "height": "lw",
+    "corner": [
+     "xa",
+     "yb - lw",
+     "zt - lw"
+    ],
+    "name": "Hinge cross",
+    "body_name": "Hinge cross"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lw",
+    "width": "rack_L",
+    "height": "st",
+    "corner": [
+     "xa + 0*(rack_W - 2*lt - lw)/4",
+     "yf",
+     "zb + lw"
+    ],
+    "name": "Slat 1",
+    "body_name": "Slat 1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lw",
+    "width": "rack_L",
+    "height": "st",
+    "corner": [
+     "xa + 1*(rack_W - 2*lt - lw)/4",
+     "yf",
+     "zb + lw"
+    ],
+    "name": "Slat 2",
+    "body_name": "Slat 2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lw",
+    "width": "rack_L",
+    "height": "st",
+    "corner": [
+     "xa + 2*(rack_W - 2*lt - lw)/4",
+     "yf",
+     "zb + lw"
+    ],
+    "name": "Slat 3",
+    "body_name": "Slat 3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lw",
+    "width": "rack_L",
+    "height": "st",
+    "corner": [
+     "xa + 3*(rack_W - 2*lt - lw)/4",
+     "yf",
+     "zb + lw"
+    ],
+    "name": "Slat 4",
+    "body_name": "Slat 4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lw",
+    "width": "rack_L",
+    "height": "st",
+    "corner": [
+     "xa + 4*(rack_W - 2*lt - lw)/4",
+     "yf",
+     "zb + lw"
+    ],
+    "name": "Slat 5",
+    "body_name": "Slat 5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rack_W - 2*lt",
+    "width": "st",
+    "height": "5.5 in",
+    "corner": [
+     "xa",
+     "yf - st",
+     "zb + lw"
+    ],
+    "name": "End gate",
+    "body_name": "End gate"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.5 in",
+    "height": "rack_W + 3 in",
+    "base": [
+     "xi - 1.5 in",
+     "hy",
+     "hz"
+    ],
+    "axis": "X",
+    "name": "Hinge pin",
+    "body_name": "Hinge pin"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "1.25 in",
+    "height": "1 in",
+    "base": [
+     "xb + lt/2",
+     "yf + 2 in",
+     "zt"
+    ],
+    "axis": "Z",
+    "name": "Lift eye Out",
+    "body_name": "Lift eye Out"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "1.25 in",
+    "height": "1 in",
+    "base": [
+     "xa - lt/2",
+     "yf + 2 in",
+     "zt"
+    ],
+    "axis": "Z",
+    "name": "Lift eye In",
+    "body_name": "Lift eye In"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_d",
+    "height": "tube_L",
+    "base": [
+     "xb - tube_d/2",
+     "yf + 2 in",
+     "z0 + tube_d/2"
+    ],
+    "axis": "Y",
+    "name": "Sail Main 1",
+    "body_name": "Sail Main 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_d",
+    "height": "tube_L",
+    "base": [
+     "xb - 1.5*tube_d",
+     "yf + 2 in",
+     "z0 + tube_d/2"
+    ],
+    "axis": "Y",
+    "name": "Sail Main 2",
+    "body_name": "Sail Main 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_d",
+    "height": "tube_L",
+    "base": [
+     "xb - 2.5*tube_d",
+     "yf + 2 in",
+     "z0 + tube_d/2"
+    ],
+    "axis": "Y",
+    "name": "Sail Jib 1",
+    "body_name": "Sail Jib 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_d",
+    "height": "tube_L",
+    "base": [
+     "xb - tube_d",
+     "yf + 2 in",
+     "z0 + tube_d/2 + 0.866*tube_d"
+    ],
+    "axis": "Y",
+    "name": "Sail Jib 2",
+    "body_name": "Sail Jib 2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "19 in",
+    "width": "75 in",
+    "height": "3.5 in",
+    "corner": [
+     "xa",
+     "yf + 4 in + 0*77 in",
+     "z0 + tube_d + 0*3.5 in"
+    ],
+    "name": "Cushion 1",
+    "body_name": "Cushion 1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "19 in",
+    "width": "75 in",
+    "height": "3.5 in",
+    "corner": [
+     "xa",
+     "yf + 4 in + 0*77 in",
+     "z0 + tube_d + 1*3.5 in"
+    ],
+    "name": "Cushion 2",
+    "body_name": "Cushion 2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "19 in",
+    "width": "75 in",
+    "height": "3.5 in",
+    "corner": [
+     "xa",
+     "yf + 4 in + 0*77 in",
+     "z0 + tube_d + 2*3.5 in"
+    ],
+    "name": "Cushion 3",
+    "body_name": "Cushion 3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "19 in",
+    "width": "75 in",
+    "height": "3.5 in",
+    "corner": [
+     "xa",
+     "yf + 4 in + 1*77 in",
+     "z0 + tube_d + 0*3.5 in"
+    ],
+    "name": "Cushion 4",
+    "body_name": "Cushion 4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "19 in",
+    "width": "75 in",
+    "height": "3.5 in",
+    "corner": [
+     "xa",
+     "yf + 4 in + 1*77 in",
+     "z0 + tube_d + 1*3.5 in"
+    ],
+    "name": "Cushion 5",
+    "body_name": "Cushion 5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "19 in",
+    "width": "75 in",
+    "height": "3.5 in",
+    "corner": [
+     "xa",
+     "yf + 4 in + 1*77 in",
+     "z0 + tube_d + 2*3.5 in"
+    ],
+    "name": "Cushion 6",
+    "body_name": "Cushion 6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "18 in",
+    "width": "29 in",
+    "height": "11 in",
+    "corner": [
+     "xa",
+     "yf + 4 in + tube_L",
+     "z0"
+    ],
+    "name": "Kite 1",
+    "body_name": "Kite 1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "18 in",
+    "width": "29 in",
+    "height": "11 in",
+    "corner": [
+     "xa + 18.5 in",
+     "yf + 4 in + tube_L",
+     "z0"
+    ],
+    "name": "Kite 2",
+    "body_name": "Kite 2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "18 in",
+    "width": "29 in",
+    "height": "11 in",
+    "corner": [
+     "xa + 18.5 in",
+     "yf + 4 in + tube_L",
+     "z0 + 11 in"
+    ],
+    "name": "Kite 3",
+    "body_name": "Kite 3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "18 in",
+    "width": "29 in",
+    "height": "3.5 in",
+    "corner": [
+     "xa",
+     "yf + 4 in + tube_L",
+     "z0 + 11 in"
+    ],
+    "name": "Cushion 7",
+    "body_name": "Cushion 7"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "18 in",
+    "width": "29 in",
+    "height": "3.5 in",
+    "corner": [
+     "xa",
+     "yf + 4 in + tube_L",
+     "z0 + 14.5 in"
+    ],
+    "name": "Cushion 8",
+    "body_name": "Cushion 8"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Top rail Out",
+     "Bottom rail Out",
+     "Post Out 1",
+     "Post Out 2",
+     "Post Out 3",
+     "Post Out 4",
+     "Post Out 5",
+     "Post Out 6",
+     "Brace Out 1",
+     "Brace Out 2",
+     "Brace Out 3",
+     "Brace Out 4",
+     "Brace Out 5",
+     "Top rail In",
+     "Bottom rail In",
+     "Post In 1",
+     "Post In 2",
+     "Post In 3",
+     "Post In 4",
+     "Post In 5",
+     "Post In 6",
+     "Brace In 1",
+     "Brace In 2",
+     "Brace In 3",
+     "Brace In 4",
+     "Brace In 5",
+     "Floor joist 1",
+     "Floor joist 2",
+     "Floor joist 3",
+     "Floor joist 4",
+     "Floor joist 5",
+     "Floor joist 6",
+     "Hinge cross",
+     "Slat 1",
+     "Slat 2",
+     "Slat 3",
+     "Slat 4",
+     "Slat 5",
+     "End gate",
+     "Hinge pin",
+     "Lift eye Out",
+     "Lift eye In",
+     "Sail Main 1",
+     "Sail Main 2",
+     "Sail Jib 1",
+     "Sail Jib 2",
+     "Cushion 1",
+     "Cushion 2",
+     "Cushion 3",
+     "Cushion 4",
+     "Cushion 5",
+     "Cushion 6",
+     "Kite 1",
+     "Kite 2",
+     "Kite 3",
+     "Cushion 7",
+     "Cushion 8"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "tilt",
+    "origin": [
+     0,
+     "hy",
+     "hz"
+    ],
+    "name": "Tilt rack"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "5.5 in",
+    "width": "48 in",
+    "height": "lt",
+    "corner": [
+     "xb + lt/2 - 2.75 in",
+     "hy - 40 in",
+     "GH - lt"
+    ],
+    "name": "Strongback Out",
+    "body_name": "Strongback Out"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "0.25 in",
+    "width": "4 in",
+    "height": "GH - lt - hz + 2 in",
+    "corner": [
+     "xo + st + 0.125 in",
+     "hy - 2 in",
+     "hz - 2 in"
+    ],
+    "name": "Hinge bracket Out",
+    "body_name": "Hinge bracket Out"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "28 in",
+    "height": "lw",
+    "corner": [
+     "xb + lt/2 + 1.25 in - lt/2",
+     "yf + 2 in - 14 in",
+     "GH + lw"
+    ],
+    "name": "Block blocking Out",
+    "body_name": "Block blocking Out"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.5 in",
+    "height": "1 in",
+    "base": [
+     "xb + lt/2 + 1.25 in",
+     "yf + 2 in - 0.5 in",
+     "GH + lw - 1.25 in"
+    ],
+    "axis": "Y",
+    "name": "Block Out",
+    "body_name": "Block Out"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "GH + lw - 1.25 in - (hz + (yf + 2 in - hy)*sin(tilt) + (zt + 1 in - hz)*cos(tilt))",
+    "base": [
+     "xb + lt/2",
+     "hy + (yf + 2 in - hy)*cos(tilt) - (zt + 1 in - hz)*sin(tilt)",
+     "hz + (yf + 2 in - hy)*sin(tilt) + (zt + 1 in - hz)*cos(tilt)"
+    ],
+    "axis": "Z",
+    "name": "Lift line Out",
+    "body_name": "Lift line Out"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "5.5 in",
+    "width": "48 in",
+    "height": "lt",
+    "corner": [
+     "xa - lt/2 - 2.75 in",
+     "hy - 40 in",
+     "GH - lt"
+    ],
+    "name": "Strongback In",
+    "body_name": "Strongback In"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "0.25 in",
+    "width": "4 in",
+    "height": "GH - lt - hz + 2 in",
+    "corner": [
+     "xi - st - 0.375 in",
+     "hy - 2 in",
+     "hz - 2 in"
+    ],
+    "name": "Hinge bracket In",
+    "body_name": "Hinge bracket In"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "28 in",
+    "height": "lw",
+    "corner": [
+     "xa - lt/2 + 1.25 in - lt/2",
+     "yf + 2 in - 14 in",
+     "GH + lw"
+    ],
+    "name": "Block blocking In",
+    "body_name": "Block blocking In"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.5 in",
+    "height": "1 in",
+    "base": [
+     "xa - lt/2 + 1.25 in",
+     "yf + 2 in - 0.5 in",
+     "GH + lw - 1.25 in"
+    ],
+    "axis": "Y",
+    "name": "Block In",
+    "body_name": "Block In"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "GH + lw - 1.25 in - (hz + (yf + 2 in - hy)*sin(tilt) + (zt + 1 in - hz)*cos(tilt))",
+    "base": [
+     "xa - lt/2",
+     "hy + (yf + 2 in - hy)*cos(tilt) - (zt + 1 in - hz)*sin(tilt)",
+     "hz + (yf + 2 in - hy)*sin(tilt) + (zt + 1 in - hz)*cos(tilt)"
+    ],
+    "axis": "Z",
+    "name": "Lift line In",
+    "body_name": "Lift line In"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "GW/2 - 1 in - (xa - lt/2) - 1.25 in",
+    "base": [
+     "xa - lt/2 + 1.25 in",
+     "yf + 2 in",
+     "GH + lw - 0.2 in"
+    ],
+    "axis": "X",
+    "name": "Lead across",
+    "body_name": "Lead across"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "8 in",
+    "base": [
+     "GW/2 - 1 in",
+     "yf - 6 in",
+     "GH + lw - 0.2 in"
+    ],
+    "axis": "Y",
+    "name": "Lead forward",
+    "body_name": "Lead forward"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.5 in",
+    "height": "1 in",
+    "base": [
+     "GW/2 - 1.25 in",
+     "yf - 6.5 in",
+     "GH + lw - 1.4 in"
+    ],
+    "axis": "Y",
+    "name": "Head block",
+    "body_name": "Head block"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "GH + lw - 0.2 in - 62 in",
+    "base": [
+     "GW/2 - 1 in",
+     "yf - 6 in",
+     "62 in"
+    ],
+    "axis": "Z",
+    "name": "Lead down",
+    "body_name": "Lead down"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3 in",
+    "height": "1.25 in",
+    "base": [
+     "GW/2 - 2 in",
+     "yf - 6.6 in",
+     "60 in"
+    ],
+    "axis": "Y",
+    "name": "Tackle top",
+    "body_name": "Tackle top"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3 in",
+    "height": "1.25 in",
+    "base": [
+     "GW/2 - 2 in",
+     "yf - 6.6 in",
+     "40 in"
+    ],
+    "axis": "Y",
+    "name": "Tackle bottom",
+    "body_name": "Tackle bottom"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "20 in",
+    "base": [
+     "GW/2 - 2.6 in",
+     "yf - 6 in",
+     "40 in"
+    ],
+    "axis": "Z",
+    "name": "Tackle part 1",
+    "body_name": "Tackle part 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "20 in",
+    "base": [
+     "GW/2 - 1.4 in",
+     "yf - 6 in",
+     "40 in"
+    ],
+    "axis": "Z",
+    "name": "Tackle part 2",
+    "body_name": "Tackle part 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "20 in",
+    "base": [
+     "GW/2 - 0.2 in",
+     "yf - 6 in",
+     "40 in"
+    ],
+    "axis": "Z",
+    "name": "Tackle part 3",
+    "body_name": "Tackle part 3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "1.5 in",
+    "width": "7 in",
+    "height": "1.5 in",
+    "corner": [
+     "GW/2 - 1.5 in",
+     "yf - 16 in",
+     "46 in"
+    ],
+    "name": "Cleat",
+    "body_name": "Cleat"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "0.75 in",
+    "width": "12 in",
+    "height": "40 in",
+    "corner": [
+     "GW/2 - 0.75 in",
+     "yf - 18 in",
+     "30 in"
+    ],
+    "name": "Wall plate",
+    "body_name": "Wall plate"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "GD",
+    "height": "4 in",
+    "corner": [
+     "-GW/2",
+     "-GD/2",
+     "-4 in"
+    ],
+    "name": "Floor",
+    "body_name": "Floor"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW + wall_t",
+    "width": "wall_t",
+    "height": "GH + 3.5 in",
+    "corner": [
+     "-GW/2",
+     "GD/2",
+     "0"
+    ],
+    "name": "Back wall",
+    "body_name": "Back wall"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "wall_t",
+    "width": "GD + wall_t",
+    "height": "GH + 3.5 in",
+    "corner": [
+     "GW/2",
+     "-GD/2 - wall_t",
+     "0"
+    ],
+    "name": "Side wall",
+    "body_name": "Side wall"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW/2 - door_w/2",
+    "width": "wall_t",
+    "height": "GH + 3.5 in",
+    "corner": [
+     "-GW/2",
+     "-GD/2 - wall_t",
+     "0"
+    ],
+    "name": "Front pier L",
+    "body_name": "Front pier L"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW/2 - door_w/2",
+    "width": "wall_t",
+    "height": "GH + 3.5 in",
+    "corner": [
+     "door_w/2",
+     "-GD/2 - wall_t",
+     "0"
+    ],
+    "name": "Front pier R",
+    "body_name": "Front pier R"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "door_w",
+    "width": "wall_t",
+    "height": "GH + 3.5 in - door_h",
+    "corner": [
+     "-door_w/2",
+     "-GD/2 - wall_t",
+     "door_h"
+    ],
+    "name": "Door header",
+    "body_name": "Door header"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2",
+     "GH"
+    ],
+    "name": "Truss chord 1",
+    "body_name": "Truss chord 1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 + 1*24 in - lt/2",
+     "GH"
+    ],
+    "name": "Truss chord 2",
+    "body_name": "Truss chord 2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 + 2*24 in - lt/2",
+     "GH"
+    ],
+    "name": "Truss chord 3",
+    "body_name": "Truss chord 3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 + 3*24 in - lt/2",
+     "GH"
+    ],
+    "name": "Truss chord 4",
+    "body_name": "Truss chord 4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 + 4*24 in - lt/2",
+     "GH"
+    ],
+    "name": "Truss chord 5",
+    "body_name": "Truss chord 5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 + 5*24 in - lt/2",
+     "GH"
+    ],
+    "name": "Truss chord 6",
+    "body_name": "Truss chord 6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 + 6*24 in - lt/2",
+     "GH"
+    ],
+    "name": "Truss chord 7",
+    "body_name": "Truss chord 7"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 + 7*24 in - lt/2",
+     "GH"
+    ],
+    "name": "Truss chord 8",
+    "body_name": "Truss chord 8"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 + 8*24 in - lt/2",
+     "GH"
+    ],
+    "name": "Truss chord 9",
+    "body_name": "Truss chord 9"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 + 9*24 in - lt/2",
+     "GH"
+    ],
+    "name": "Truss chord 10",
+    "body_name": "Truss chord 10"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 + 10*24 in - lt/2",
+     "GH"
+    ],
+    "name": "Truss chord 11",
+    "body_name": "Truss chord 11"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 + 11*24 in - lt/2",
+     "GH"
+    ],
+    "name": "Truss chord 12",
+    "body_name": "Truss chord 12"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 + 12*24 in - lt/2",
+     "GH"
+    ],
+    "name": "Truss chord 13",
+    "body_name": "Truss chord 13"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "door_w",
+    "width": "door_h",
+    "height": "1.75 in",
+    "corner": [
+     "-door_w/2",
+     "-GD/2 + 8 in",
+     "door_h + 4 in"
+    ],
+    "name": "Garage door (open)",
+    "body_name": "Garage door (open)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "1.5 in",
+    "width": "door_h + 14 in",
+    "height": "2 in",
+    "corner": [
+     "(door_w/2 + 0.25 in)",
+     "-GD/2 + 2 in",
+     "door_h + 4 in"
+    ],
+    "name": "Door track R",
+    "body_name": "Door track R"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "1.5 in",
+    "width": "2 in",
+    "height": "door_h",
+    "corner": [
+     "(door_w/2 + 0.25 in)",
+     "-GD/2",
+     "0"
+    ],
+    "name": "Door track vert R",
+    "body_name": "Door track vert R"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "1.5 in",
+    "width": "door_h + 14 in",
+    "height": "2 in",
+    "corner": [
+     "-(door_w/2 + 0.25 in) - 1.5 in",
+     "-GD/2 + 2 in",
+     "door_h + 4 in"
+    ],
+    "name": "Door track L",
+    "body_name": "Door track L"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "1.5 in",
+    "width": "2 in",
+    "height": "door_h",
+    "corner": [
+     "-(door_w/2 + 0.25 in) - 1.5 in",
+     "-GD/2",
+     "0"
+    ],
+    "name": "Door track vert L",
+    "body_name": "Door track vert L"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "1.5 in",
+    "width": "door_h + 3.5 ft",
+    "height": "1.5 in",
+    "corner": [
+     "-0.75 in",
+     "-GD/2",
+     "door_h + 14 in"
+    ],
+    "name": "Opener rail",
+    "body_name": "Opener rail"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "15 in",
+    "width": "20 in",
+    "height": "8 in",
+    "corner": [
+     "-7.5 in",
+     "-GD/2 + door_h + 3.5 ft",
+     "door_h + 10 in"
+    ],
+    "name": "Opener",
+    "body_name": "Opener"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "74 in",
+    "width": "190 in",
+    "height": "28 in",
+    "corner": [
+     "4 ft - 37 in",
+     "GD/2 - 30 in - 190 in",
+     "11 in"
+    ],
+    "name": "Car R body",
+    "body_name": "Car R body"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "64 in",
+    "width": "100 in",
+    "height": "19 in",
+    "corner": [
+     "4 ft - 32 in",
+     "GD/2 - 30 in - 190 in + 30 in",
+     "39 in"
+    ],
+    "name": "Car R cabin",
+    "body_name": "Car R cabin"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "27 in",
+    "height": "9 in",
+    "base": [
+     "4 ft + -38 in",
+     "GD/2 - 30 in - 190 in + 36 in",
+     "13.5 in"
+    ],
+    "axis": "X",
+    "name": "Car R wheel 1",
+    "body_name": "Car R wheel 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "27 in",
+    "height": "9 in",
+    "base": [
+     "4 ft + 29 in",
+     "GD/2 - 30 in - 190 in + 36 in",
+     "13.5 in"
+    ],
+    "axis": "X",
+    "name": "Car R wheel 2",
+    "body_name": "Car R wheel 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "27 in",
+    "height": "9 in",
+    "base": [
+     "4 ft + -38 in",
+     "GD/2 - 30 in - 190 in + 150 in",
+     "13.5 in"
+    ],
+    "axis": "X",
+    "name": "Car R wheel 3",
+    "body_name": "Car R wheel 3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "27 in",
+    "height": "9 in",
+    "base": [
+     "4 ft + 29 in",
+     "GD/2 - 30 in - 190 in + 150 in",
+     "13.5 in"
+    ],
+    "axis": "X",
+    "name": "Car R wheel 4",
+    "body_name": "Car R wheel 4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "74 in",
+    "width": "190 in",
+    "height": "28 in",
+    "corner": [
+     "-4 ft - 37 in",
+     "GD/2 - 30 in - 190 in",
+     "11 in"
+    ],
+    "name": "Car L body",
+    "body_name": "Car L body"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "64 in",
+    "width": "100 in",
+    "height": "19 in",
+    "corner": [
+     "-4 ft - 32 in",
+     "GD/2 - 30 in - 190 in + 30 in",
+     "39 in"
+    ],
+    "name": "Car L cabin",
+    "body_name": "Car L cabin"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "27 in",
+    "height": "9 in",
+    "base": [
+     "-4 ft + -38 in",
+     "GD/2 - 30 in - 190 in + 36 in",
+     "13.5 in"
+    ],
+    "axis": "X",
+    "name": "Car L wheel 1",
+    "body_name": "Car L wheel 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "27 in",
+    "height": "9 in",
+    "base": [
+     "-4 ft + 29 in",
+     "GD/2 - 30 in - 190 in + 36 in",
+     "13.5 in"
+    ],
+    "axis": "X",
+    "name": "Car L wheel 2",
+    "body_name": "Car L wheel 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "27 in",
+    "height": "9 in",
+    "base": [
+     "-4 ft + -38 in",
+     "GD/2 - 30 in - 190 in + 150 in",
+     "13.5 in"
+    ],
+    "axis": "X",
+    "name": "Car L wheel 3",
+    "body_name": "Car L wheel 3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "27 in",
+    "height": "9 in",
+    "base": [
+     "-4 ft + 29 in",
+     "GD/2 - 30 in - 190 in + 150 in",
+     "13.5 in"
+    ],
+    "axis": "X",
+    "name": "Car L wheel 4",
+    "body_name": "Car L wheel 4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "15 in",
+    "height": "58 in",
+    "base": [
+     "10 ft",
+     "-GD/2 + 30 in",
+     "0"
+    ],
+    "axis": "Z",
+    "name": "Person",
+    "body_name": "Person"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "diameter": "10 in",
+    "center": [
+     "10 ft",
+     "-GD/2 + 30 in",
+     "64 in"
+    ],
+    "name": "Person head",
+    "body_name": "Person head"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Top rail Out",
+     "Bottom rail Out",
+     "Post Out 1",
+     "Post Out 2",
+     "Post Out 3",
+     "Post Out 4",
+     "Post Out 5",
+     "Post Out 6",
+     "Top rail In",
+     "Bottom rail In",
+     "Post In 1",
+     "Post In 2",
+     "Post In 3",
+     "Post In 4",
+     "Post In 5",
+     "Post In 6",
+     "Floor joist 1",
+     "Floor joist 2",
+     "Floor joist 3",
+     "Floor joist 4",
+     "Floor joist 5",
+     "Floor joist 6",
+     "Hinge cross",
+     "Wall plate"
+    ],
+    "color": "#d8b37a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Brace Out 1",
+     "Brace Out 2",
+     "Brace Out 3",
+     "Brace Out 4",
+     "Brace Out 5",
+     "Brace In 1",
+     "Brace In 2",
+     "Brace In 3",
+     "Brace In 4",
+     "Brace In 5",
+     "Slat 1",
+     "Slat 2",
+     "Slat 3",
+     "Slat 4",
+     "Slat 5",
+     "End gate"
+    ],
+    "color": "#e6cc9a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Hinge pin",
+     "Lift eye Out",
+     "Lift eye In",
+     "Hinge bracket Out",
+     "Block Out",
+     "Hinge bracket In",
+     "Block In",
+     "Head block",
+     "Tackle top",
+     "Tackle bottom",
+     "Cleat"
+    ],
+    "color": "#6f757c"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Sail Main 1",
+     "Sail Jib 1"
+    ],
+    "color": "#f4f2ea"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Sail Main 2"
+    ],
+    "color": "#2b2b2e"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Sail Jib 2"
+    ],
+    "color": "#d9d4c4"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Cushion 1",
+     "Cushion 3",
+     "Cushion 4",
+     "Cushion 6",
+     "Cushion 7"
+    ],
+    "color": "#24406b"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Cushion 2",
+     "Cushion 5",
+     "Cushion 8"
+    ],
+    "color": "#2f5288"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Kite 1"
+    ],
+    "color": "#b8322f"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Kite 2"
+    ],
+    "color": "#2f6fb8"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Kite 3"
+    ],
+    "color": "#e0a02a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Strongback Out",
+     "Block blocking Out",
+     "Strongback In",
+     "Block blocking In"
+    ],
+    "color": "#c49a5c"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Lift line Out",
+     "Lift line In",
+     "Lead across",
+     "Lead forward",
+     "Lead down",
+     "Tackle part 1",
+     "Tackle part 2",
+     "Tackle part 3"
+    ],
+    "color": "#e8b923"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Floor"
+    ],
+    "color": "#b4b1aa"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Back wall",
+     "Side wall",
+     "Front pier L",
+     "Front pier R",
+     "Door header"
+    ],
+    "color": "#ebe7df"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Truss chord 1",
+     "Truss chord 2",
+     "Truss chord 3",
+     "Truss chord 4",
+     "Truss chord 5",
+     "Truss chord 6",
+     "Truss chord 7",
+     "Truss chord 8",
+     "Truss chord 9",
+     "Truss chord 10",
+     "Truss chord 11",
+     "Truss chord 12",
+     "Truss chord 13"
+    ],
+    "color": "#c9a46a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Garage door (open)"
+    ],
+    "color": "#f5f5f2"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Door track R",
+     "Door track vert R",
+     "Door track L",
+     "Door track vert L",
+     "Opener rail"
+    ],
+    "color": "#9aa0a6"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Opener"
+    ],
+    "color": "#5d6166"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Car R body",
+     "Car R cabin"
+    ],
+    "color": "#4f6f94"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Car R wheel 1",
+     "Car R wheel 2",
+     "Car R wheel 3",
+     "Car R wheel 4",
+     "Car L wheel 1",
+     "Car L wheel 2",
+     "Car L wheel 3",
+     "Car L wheel 4"
+    ],
+    "color": "#26272a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Car L body",
+     "Car L cabin"
+    ],
+    "color": "#8b8f94"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Person",
+     "Person head"
+    ],
+    "color": "#c8643c"
+   }
+  }
+ ]
+}

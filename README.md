@@ -6,6 +6,7 @@ DW's own parts: boat, shop and maker space, electronics, home, and the van. Buil
 
 | ID | Part | Area | Status |
 |---|---|---|---|
+| BT-001 | [J105 sail rack (Alex & Victoria's garage)](boat/sail-rack/) | boat | concept, waiting on measurements |
 | EL-001 | [Raspberry Pi 5 case](electronics/pi5-case/) | electronics | designed, not printed |
 | HM-001 | [GEB trip-let](home/geb-triplet/) | home | designed, sliced |
 | VN-001 | [Sprinter phone sun hood](van/sprinter-phone-hood/) | van | idea: measuring |
