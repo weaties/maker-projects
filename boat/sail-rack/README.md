@@ -2,7 +2,7 @@
 
 A ceiling rack in Alex and Victoria's garage for the J105's full race inventory and the boat's
 cushions. It works like the one at the North Sails loft. The rack runs north–south under the
-ceiling joists, about 4′ off the east wall (the wall away from the garage door). It's hinged at
+ceiling joists, about 4′ off the east wall (the wall away from the garage door). It's hinged 6″ off
 the south wall and lined up on the man door in the north wall. A line through two blocks in the
 joist bay, led to a tackle and cleat on the north wall, lowers the north end 9°. Bags then slide
 straight in from outside through the man door, and the line hauls it back up flat.
@@ -13,7 +13,7 @@ straight in from outside through the man door, and the line hauls it back up fla
 | Process | site-built lumber (no CNC) |
 | Material | 2x4 SPF frame, 1x4 floor slats and diagonal braces, steel hinge brackets, ½" pin |
 | Hardware | 2 hinge brackets + ½" bolts, 2 eye bolts, 3 blocks, 4:1 tackle or brake winch, cleat, 2 safety hooks/chains, lags into the joists |
-| Key dims | rack 18′ × 40″ × 28″; 6′3″ clear under it stowed; north end lowers to 3′6″, 3′6″ from the north wall |
+| Key dims | rack 18′ × 40″ × 28″; 6′3″ clear under it stowed; north end lowers to 3′6″, 3′3″ from the north wall |
 
 ## Requirements
 - Holds 4 rolled sails (Ø12″ × 15′5″ tubes: 2 mains, 2 jibs), 3 spinnaker bags, and about 8 cushions.
@@ -22,8 +22,10 @@ straight in from outside through the man door, and the line hauls it back up fla
   and the model uses the lowest (**measure at the rack**). Garage door opening is about 15′3″ in the
   west wall. Man door is 2′9.5″ × 6′11″ in the north wall, centre about 70″ from the east wall
   (**measure**). Window is in the east wall. Joists look north–south in the photos (**confirm**, plus spacing).
-- Clearances: about 56″ from the open garage door. The lowered end stops 42″ from the north wall,
-  so a 33½″ inswing man door still opens.
+- Clearances: about 56″ from the open garage door. The pin is near the top of the rack, so the bottom of the
+  hinge end swings about 4.1″ toward the south wall at 9°. With `back_gap` 6″ it clears by 1.9″ (v2 had 3″ and
+  hit the wall by 1.1″). Free end to north wall: 39″ lowered, 35.9″ stowed, against a 33½″ man door swing.
+  The stowed rack bottom (75″) is below the door top (83″), so an inswing door has only 2.3″ to spare when stowed.
 - Loads (estimated): rack about 175 lb plus about 200 lb of sails and cushions, so about 375 lb.
   About 95 lb on each hinge and each lift line, and about 60 lb on the hauling part through 4:1
   (a brake winch is easier). Hinge and block loads go into the joists through a strongback and
@@ -47,3 +49,4 @@ straight in from outside through the man door, and the line hauls it back up fla
 ## Log
 - 2026-11-18: v0 concept modelled for Alex and Victoria (side-wall location, 9° tilt, lumber frame).
 - 2026-11-19: v2 moved to the real room from a Polycam scan and photos: N–S under the joists, hinged at the south wall, aimed at the north man door; 18′ rack; cars removed.
+- 2026-11-19: v2.1 hinge end moved to 6″ off the south wall: at 9° its bottom swung 1.1″ into the wall (DW spotted it).

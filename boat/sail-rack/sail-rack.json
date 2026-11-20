@@ -100,8 +100,8 @@
    "command": "parameters.add",
    "params": {
     "name": "back_gap",
-    "expression": "3 in",
-    "comment": "south wall to the rack's hinge end"
+    "expression": "6 in",
+    "comment": "south wall to the rack's hinge end. The bottom of the hinge end swings ~4.1 in toward the wall at 9 deg tilt (pin near the top), so keep this >= 5.5 in"
    }
   },
   {
