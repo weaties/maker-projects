@@ -39,29 +39,30 @@ def note(d, xy, text, col=INK, f=FS):
     d.rectangle([x - 6, y - 4, x + w + 6, y + 26 * len(lines) + 2], fill=(255, 255, 255))
     for k, l in enumerate(lines): d.text((x, y + 26 * k), l, font=f, fill=col)
 
-# ---- end view: from the door, camera target (x=1200, z=1400), distance 5200
-s = 1000 / (0.8 * 5200)
-X = lambda x_in: 800 + (x_in * IN - 1200) * s
+# ---- end view: from the north (man door), target (x=0, z=1400), distance 4900; screen right = +X (east)
+s = 1000 / (0.8 * 4900)
+X = lambda x_in: 800 + x_in * IN * s
 Z = lambda z_in: 500 - (z_in * IN - 1400) * s
 im = Image.open("out/view-end.png").convert("RGB"); d = ImageDraw.Draw(im)
-vdim(d, X(136), Z(0), Z(78), "6′ 6″ clear (stowed)", left=True)
-vdim(d, X(150), Z(78), Z(108), "2′ 6″")
-hdim(d, Z(112) - 14, X(102), X(142), "40″ rack")
-note(d, (X(30), Z(78) + 10), "door track: ~3½″ from the rack\nASSUMES 16′ door centred in a 24′ garage\nneed ≥ 46″ from side wall to track", RED)
-note(d, (X(-40), Z(0) - 150), "looking in from the driveway (front wall hidden)")
+vdim(d, X(24), Z(0), Z(75), "6′ 3″ clear (stowed)", left=True)
+vdim(d, X(76), Z(75), Z(105), "2′ 6″")
+hdim(d, Z(112) - 14, X(29.25), X(69.25), "40″ rack")
+hdim(d, Z(0) + 24, X(49.25), X(119.25), "70″ to door centre", above=False)
+note(d, (X(-110), Z(96)), "looking south through the man door (north wall see-through)")
+note(d, (X(-110), Z(0) - 120), "rack centred on the man door so bags slide\nstraight in from outside", RED)
 im.save("out/elev-end.png")
 
-# ---- side view: from the left (-X), target (y=0, z=1400), distance 8200; screen right = -Y (door)
-s = 1000 / (0.8 * 8200)
+# ---- side view: from the west, target (y=0, z=1400), distance 7400; screen right = -Y (north)
+s = 1000 / (0.8 * 7400)
 Y = lambda y_in: 800 - y_in * IN * s
 Z = lambda z_in: 500 - (z_in * IN - 1400) * s
 im = Image.open("out/view-side.png").convert("RGB"); d = ImageDraw.Draw(im)
-hdim(d, Z(108) - 50, Y(138), Y(-84), "18′ 6″ rack")
-vdim(d, Y(-96), Z(0), Z(43.9), "3′ 8″ lowered", RED, left=True)
-vdim(d, Y(-130), Z(0), Z(78), "6′ 6″ stowed")
-note(d, (Y(136), Z(108) + 70), "hinge at the back wall end")
-note(d, (Y(40), Z(40)), "lowered 9° for loading (solid)\nstowed against the ceiling (blue ghost)")
-note(d, (Y(-60), Z(108) + 40), "lift blocks +\nline to wall tackle", f=FS)
-note(d, (Y(140), Z(0) + 20), "BACK WALL", f=FS); note(d, (Y(-120), Z(0) + 20), "DOOR", f=FS)
+hdim(d, Z(112) - 30, Y(126.3), Y(-89.7), "18′ rack")
+vdim(d, Y(-84), Z(0), Z(41.8), "3′ 6″ lowered", RED, left=True)
+vdim(d, Y(-100), Z(0), Z(75), "6′ 3″ stowed")
+hdim(d, Z(0) - 30, Y(-87.3), Y(-129.3), "3′ 6″", above=True)
+note(d, (Y(124), Z(105) + 50), "hinge at the south wall")
+note(d, (Y(70), Z(30)), "lowered 9° for loading (solid)\nstowed against the joists (blue ghost)")
+note(d, (Y(126), Z(0) + 20), "SOUTH WALL", f=FS); note(d, (Y(-112), Z(0) + 20), "MAN DOOR (north)", f=FS)
 im.save("out/elev-side.png")
 print("ok")

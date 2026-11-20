@@ -17,22 +17,16 @@ for b in d['bodies']: print(f'  {b[\"name\"]:12} {b.get(\"volume_mm3\",0):10.1f}
 "$SC" run stowed-view.json --in "$NAME.sc" --save out/stowed.sc --quiet
 "$SC" run loading.json --in "$NAME.sc" --save out/loading.sc --quiet
 "$SC" run ghost.json --in "$NAME.sc" --save out/ghost.sc --quiet
-CAM_STOWED='{"target":[2800,0,1750],"yaw":1.2,"pitch":0.0,"distance":6800,"fov":1.05}'
-CAM_LOADING='{"target":[2600,-2600,1500],"yaw":0.5,"pitch":0.16,"distance":6600,"fov":1.0}'
+CAM_STOWED='{"target":[700,-300,1600],"yaw":2.25,"pitch":0.08,"distance":7200,"fov":1.0}'
+CAM_LOADING='{"target":[1100,-2700,1500],"yaw":0.35,"pitch":0.18,"distance":8200,"fov":0.9}'
 snap() { "$SC" snapshot "$1" --out "out/$2.png" --camera "$3" --width 1600 --height 1000 --no-grid --no-axes "${@:4}" >/dev/null; }
+NORTH=(--body "North wall W:opacity=0.25" --body "North wall E:opacity=0.25" --body "North wall head:opacity=0.25")
 snap out/stowed.sc view-stowed "$CAM_STOWED"
-snap out/loading.sc view-loading "$CAM_LOADING"
-FRONT=(--body "Front pier L:opacity=0" --body "Front pier R:opacity=0" --body "Door header:opacity=0")
-CARS=(); for c in L R; do for p in body cabin "wheel 1" "wheel 2" "wheel 3" "wheel 4"; do CARS+=(--body "Car $c $p:opacity=0"); done; done
-snap "$NAME.sc" view-end '{"target":[1200,0,1400],"yaw":0,"pitch":0,"distance":5200,"fov":0}' "${FRONT[@]}"
-snap out/ghost.sc view-side '{"target":[0,0,1400],"yaw":1.5708,"pitch":0,"distance":8200,"fov":0}'
+snap out/loading.sc view-loading "$CAM_LOADING" "${NORTH[@]}"
+snap "$NAME.sc" view-end '{"target":[0,0,1400],"yaw":0,"pitch":0,"distance":4900,"fov":0}' "${NORTH[@]}" --body "Man door:opacity=0.25"
+snap out/ghost.sc view-side '{"target":[0,0,1400],"yaw":1.5708,"pitch":0,"distance":7400,"fov":0}'
 uv run -q annotate.py
-if [[ "${1:-}" != "--fast" ]]; then
-  for v in stowed loading; do [[ $v == loading ]] && cam=$CAM_LOADING || cam=$CAM_STOWED
-    printf '{"commands":[{"command":"doc.open","params":{"path":"%s"}},{"command":"render.camera.set","params":{"camera":%s}}]}' "$PWD/out/$v.sc" "$cam" > out/render-$v.json
-    "$SC" render out/render-$v.json --out out/render-$v.png --width 1600 --height 1000 --progressive --samples 96 --timeout 600 --overwrite >/dev/null
-  done
-fi
+# (path-traced renders of this scene show face-striping artifacts in 0.43, so the shaded views are used)
 # Bambu Lab: slice print/*.3mf for this Mac's printer (material/settings from slice.json; skipped
 # without Bambu Studio or with NO_SLICE=1)
 [[ -f print.json && -z "${NO_SLICE:-}" && -d "${BAMBU_STUDIO_APP:-/Applications/BambuStudio.app}" ]] && "$HUB/tools/bambu/slice.py" .

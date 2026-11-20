@@ -4,32 +4,32 @@
    "command": "parameters.add",
    "params": {
     "name": "GW",
-    "expression": "24 ft",
-    "comment": "garage inside width, X. ASSUMED: measure"
+    "expression": "238.5 in",
+    "comment": "room inside, east-west (X). Polycam scan 19 ft 10.1 in to 19 ft 11.2 in"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "GD",
-    "expression": "24 ft",
-    "comment": "garage inside depth, Y (door wall at -GD/2). ASSUMED: measure"
+    "expression": "258.6 in",
+    "comment": "room inside, north-south (Y; north wall at -GD/2). Polycam scan 21 ft 6.6 in"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "GH",
-    "expression": "9 ft",
-    "comment": "floor to underside of the ceiling joists / truss chords"
+    "expression": "105 in",
+    "comment": "floor to underside of the joists. Scan says 8 ft 8.9 in to 9 ft 6.2 in: lowest used. MEASURE at the rack"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "door_w",
-    "expression": "16 ft",
-    "comment": "garage door width, centred. ASSUMED single 16 ft sectional"
+    "expression": "183 in",
+    "comment": "garage door opening in the west wall (scan: 22 ft 2.5 in less piers of 3 ft 6.3 in and 3 ft 4.6 in)"
    }
   },
   {
@@ -37,14 +37,38 @@
    "params": {
     "name": "door_h",
     "expression": "7 ft",
-    "comment": "garage door height"
+    "comment": "garage door height. ASSUMED"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "man_x",
+    "expression": "70 in",
+    "comment": "man door (north wall) centre from the east wall, off the scan. The rack lines up on it. MEASURE"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "man_w",
+    "expression": "33.5 in",
+    "comment": "man door width (scan 2 ft 9.5 in)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "man_h",
+    "expression": "83 in",
+    "comment": "man door height (scan 6 ft 11 in)"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "wall_t",
-    "expression": "4.5 in",
+    "expression": "4 in",
     "comment": "wall thickness (display only)"
    }
   },
@@ -60,8 +84,8 @@
    "command": "parameters.add",
    "params": {
     "name": "rack_L",
-    "expression": "18.5 ft",
-    "comment": "rack outside length, Y (needs a 20 ft 2x4 for each rail, or a splice)"
+    "expression": "18 ft",
+    "comment": "rack outside length, Y (a 20 ft 2x4 for each rail, or a splice)"
    }
   },
   {
@@ -75,17 +99,9 @@
   {
    "command": "parameters.add",
    "params": {
-    "name": "wall_gap",
-    "expression": "2 in",
-    "comment": "side wall to the rack's outer side frame"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
     "name": "back_gap",
-    "expression": "6 in",
-    "comment": "back wall to the rack's hinge end"
+    "expression": "3 in",
+    "comment": "south wall to the rack's hinge end"
    }
   },
   {
@@ -93,7 +109,7 @@
    "params": {
     "name": "top_gap",
     "expression": "2 in",
-    "comment": "rack top below the joists (strongbacks + hinge brackets live here)"
+    "comment": "rack top below the joists (hinge brackets live here)"
    }
   },
   {
@@ -148,8 +164,8 @@
    "command": "parameters.add",
    "params": {
     "name": "xo",
-    "expression": "GW/2 - wall_gap",
-    "comment": "rack outer (wall side) face"
+    "expression": "GW/2 - man_x + rack_W/2",
+    "comment": "rack east side"
    }
   },
   {
@@ -157,7 +173,7 @@
    "params": {
     "name": "xi",
     "expression": "xo - rack_W",
-    "comment": "rack inner (garage side) face"
+    "comment": "rack west side"
    }
   },
   {
@@ -165,7 +181,7 @@
    "params": {
     "name": "yb",
     "expression": "GD/2 - back_gap",
-    "comment": "rack hinge end"
+    "comment": "rack hinge end (south)"
    }
   },
   {
@@ -173,7 +189,7 @@
    "params": {
     "name": "yf",
     "expression": "yb - rack_L",
-    "comment": "rack free (loading) end"
+    "comment": "rack free (loading) end (north, toward the man door)"
    }
   },
   {
@@ -229,7 +245,7 @@
    "params": {
     "name": "xa",
     "expression": "xi + lt",
-    "comment": "inside of the inner side frame"
+    "comment": "inside of the west side frame"
    }
   },
   {
@@ -237,7 +253,7 @@
    "params": {
     "name": "xb",
     "expression": "xo - lt",
-    "comment": "inside of the outer side frame"
+    "comment": "inside of the east side frame"
    }
   },
   {
@@ -1240,7 +1256,7 @@
    "command": "solid.box",
    "params": {
     "length": "18 in",
-    "width": "29 in",
+    "width": "24 in",
     "height": "11 in",
     "corner": [
      "xa",
@@ -1255,7 +1271,7 @@
    "command": "solid.box",
    "params": {
     "length": "18 in",
-    "width": "29 in",
+    "width": "24 in",
     "height": "11 in",
     "corner": [
      "xa + 18.5 in",
@@ -1270,7 +1286,7 @@
    "command": "solid.box",
    "params": {
     "length": "18 in",
-    "width": "29 in",
+    "width": "24 in",
     "height": "11 in",
     "corner": [
      "xa + 18.5 in",
@@ -1285,7 +1301,7 @@
    "command": "solid.box",
    "params": {
     "length": "18 in",
-    "width": "29 in",
+    "width": "24 in",
     "height": "3.5 in",
     "corner": [
      "xa",
@@ -1300,7 +1316,7 @@
    "command": "solid.box",
    "params": {
     "length": "18 in",
-    "width": "29 in",
+    "width": "24 in",
     "height": "3.5 in",
     "corner": [
      "xa",
@@ -1390,16 +1406,31 @@
   {
    "command": "solid.box",
    "params": {
-    "length": "5.5 in",
-    "width": "48 in",
+    "length": "rack_W + 16 in",
+    "width": "5.5 in",
     "height": "lt",
     "corner": [
-     "xb + lt/2 - 2.75 in",
-     "hy - 40 in",
+     "xi - 8 in",
+     "hy - 2.75 in",
      "GH - lt"
     ],
-    "name": "Strongback Out",
-    "body_name": "Strongback Out"
+    "name": "Hinge strongback",
+    "body_name": "Hinge strongback"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rack_W + 16 in",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "xi - 8 in",
+     "yf + 2 in + 1 in",
+     "GH + lw"
+    ],
+    "name": "Lift blocking",
+    "body_name": "Lift blocking"
    }
   },
   {
@@ -1418,31 +1449,16 @@
    }
   },
   {
-   "command": "solid.box",
-   "params": {
-    "length": "lt",
-    "width": "28 in",
-    "height": "lw",
-    "corner": [
-     "xb + lt/2 + 1.25 in - lt/2",
-     "yf + 2 in - 14 in",
-     "GH + lw"
-    ],
-    "name": "Block blocking Out",
-    "body_name": "Block blocking Out"
-   }
-  },
-  {
    "command": "solid.cylinder",
    "params": {
     "diameter": "2.5 in",
     "height": "1 in",
     "base": [
-     "xb + lt/2 + 1.25 in",
-     "yf + 2 in - 0.5 in",
+     "xb + lt/2 - 0.5 in",
+     "yf + 2 in - 1.25 in",
      "GH + lw - 1.25 in"
     ],
-    "axis": "Y",
+    "axis": "X",
     "name": "Block Out",
     "body_name": "Block Out"
    }
@@ -1463,18 +1479,18 @@
    }
   },
   {
-   "command": "solid.box",
+   "command": "solid.cylinder",
    "params": {
-    "length": "5.5 in",
-    "width": "48 in",
-    "height": "lt",
-    "corner": [
-     "xa - lt/2 - 2.75 in",
-     "hy - 40 in",
-     "GH - lt"
+    "diameter": "0.375 in",
+    "height": "yf + 2 in - 1.25 in + GD/2 - 1 in",
+    "base": [
+     "xb + lt/2",
+     "-GD/2 + 1 in",
+     "GH + lw - 0.2 in"
     ],
-    "name": "Strongback In",
-    "body_name": "Strongback In"
+    "axis": "Y",
+    "name": "Lead Out",
+    "body_name": "Lead Out"
    }
   },
   {
@@ -1493,31 +1509,16 @@
    }
   },
   {
-   "command": "solid.box",
-   "params": {
-    "length": "lt",
-    "width": "28 in",
-    "height": "lw",
-    "corner": [
-     "xa - lt/2 + 1.25 in - lt/2",
-     "yf + 2 in - 14 in",
-     "GH + lw"
-    ],
-    "name": "Block blocking In",
-    "body_name": "Block blocking In"
-   }
-  },
-  {
    "command": "solid.cylinder",
    "params": {
     "diameter": "2.5 in",
     "height": "1 in",
     "base": [
-     "xa - lt/2 + 1.25 in",
-     "yf + 2 in - 0.5 in",
+     "xa - lt/2 - 0.5 in",
+     "yf + 2 in - 1.25 in",
      "GH + lw - 1.25 in"
     ],
-    "axis": "Y",
+    "axis": "X",
     "name": "Block In",
     "body_name": "Block In"
    }
@@ -1541,10 +1542,25 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": "0.375 in",
-    "height": "GW/2 - 1 in - (xa - lt/2) - 1.25 in",
+    "height": "yf + 2 in - 1.25 in + GD/2 - 1 in",
     "base": [
-     "xa - lt/2 + 1.25 in",
-     "yf + 2 in",
+     "xa - lt/2",
+     "-GD/2 + 1 in",
+     "GH + lw - 0.2 in"
+    ],
+    "axis": "Y",
+    "name": "Lead In",
+    "body_name": "Lead In"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "GW/2 - 30 in - (xa - lt/2)",
+    "base": [
+     "xa - lt/2",
+     "-GD/2 + 1 in",
      "GH + lw - 0.2 in"
     ],
     "axis": "X",
@@ -1555,26 +1571,11 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "0.375 in",
-    "height": "8 in",
-    "base": [
-     "GW/2 - 1 in",
-     "yf - 6 in",
-     "GH + lw - 0.2 in"
-    ],
-    "axis": "Y",
-    "name": "Lead forward",
-    "body_name": "Lead forward"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
     "diameter": "2.5 in",
     "height": "1 in",
     "base": [
-     "GW/2 - 1.25 in",
-     "yf - 6.5 in",
+     "GW/2 - 30 in",
+     "-GD/2 + 0.5 in",
      "GH + lw - 1.4 in"
     ],
     "axis": "Y",
@@ -1588,8 +1589,8 @@
     "diameter": "0.375 in",
     "height": "GH + lw - 0.2 in - 62 in",
     "base": [
-     "GW/2 - 1 in",
-     "yf - 6 in",
+     "GW/2 - 30 in",
+     "-GD/2 + 1 in",
      "62 in"
     ],
     "axis": "Z",
@@ -1603,8 +1604,8 @@
     "diameter": "3 in",
     "height": "1.25 in",
     "base": [
-     "GW/2 - 2 in",
-     "yf - 6.6 in",
+     "GW/2 - 30 in + 1 in",
+     "-GD/2 + 0.4 in",
      "60 in"
     ],
     "axis": "Y",
@@ -1618,8 +1619,8 @@
     "diameter": "3 in",
     "height": "1.25 in",
     "base": [
-     "GW/2 - 2 in",
-     "yf - 6.6 in",
+     "GW/2 - 30 in + 1 in",
+     "-GD/2 + 0.4 in",
      "40 in"
     ],
     "axis": "Y",
@@ -1633,8 +1634,8 @@
     "diameter": "0.375 in",
     "height": "20 in",
     "base": [
-     "GW/2 - 2.6 in",
-     "yf - 6 in",
+     "GW/2 - 30 in + -0.6 in",
+     "-GD/2 + 1 in",
      "40 in"
     ],
     "axis": "Z",
@@ -1648,8 +1649,8 @@
     "diameter": "0.375 in",
     "height": "20 in",
     "base": [
-     "GW/2 - 1.4 in",
-     "yf - 6 in",
+     "GW/2 - 30 in + 0.6 in",
+     "-GD/2 + 1 in",
      "40 in"
     ],
     "axis": "Z",
@@ -1663,8 +1664,8 @@
     "diameter": "0.375 in",
     "height": "20 in",
     "base": [
-     "GW/2 - 0.2 in",
-     "yf - 6 in",
+     "GW/2 - 30 in + 1.8 in",
+     "-GD/2 + 1 in",
      "40 in"
     ],
     "axis": "Z",
@@ -1675,12 +1676,12 @@
   {
    "command": "solid.box",
    "params": {
-    "length": "1.5 in",
-    "width": "7 in",
+    "length": "7 in",
+    "width": "1.5 in",
     "height": "1.5 in",
     "corner": [
-     "GW/2 - 1.5 in",
-     "yf - 16 in",
+     "GW/2 - 30 in + 6 in",
+     "-GD/2",
      "46 in"
     ],
     "name": "Cleat",
@@ -1690,12 +1691,12 @@
   {
    "command": "solid.box",
    "params": {
-    "length": "0.75 in",
-    "width": "12 in",
+    "length": "18 in",
+    "width": "0.75 in",
     "height": "40 in",
     "corner": [
-     "GW/2 - 0.75 in",
-     "yf - 18 in",
+     "GW/2 - 30 in - 4 in",
+     "-GD/2",
      "30 in"
     ],
     "name": "Wall plate",
@@ -1720,282 +1721,327 @@
   {
    "command": "solid.box",
    "params": {
-    "length": "GW + wall_t",
+    "length": "wall_t",
+    "width": "GD + 2*wall_t",
+    "height": "GH + 2*lw",
+    "corner": [
+     "GW/2",
+     "-GD/2 - wall_t",
+     "0"
+    ],
+    "name": "East wall",
+    "body_name": "East wall"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW",
     "width": "wall_t",
-    "height": "GH + 3.5 in",
+    "height": "GH + 2*lw",
     "corner": [
      "-GW/2",
      "GD/2",
      "0"
     ],
-    "name": "Back wall",
-    "body_name": "Back wall"
+    "name": "South wall",
+    "body_name": "South wall"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "GW/2 - man_x - man_w/2 + GW/2",
+    "width": "wall_t",
+    "height": "GH + 2*lw",
+    "corner": [
+     "-GW/2",
+     "-GD/2 - wall_t",
+     "0"
+    ],
+    "name": "North wall W",
+    "body_name": "North wall W"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "man_x - man_w/2",
+    "width": "wall_t",
+    "height": "GH + 2*lw",
+    "corner": [
+     "GW/2 - man_x - man_w/2 + man_w",
+     "-GD/2 - wall_t",
+     "0"
+    ],
+    "name": "North wall E",
+    "body_name": "North wall E"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "man_w",
+    "width": "wall_t",
+    "height": "GH + 2*lw - man_h",
+    "corner": [
+     "GW/2 - man_x - man_w/2",
+     "-GD/2 - wall_t",
+     "man_h"
+    ],
+    "name": "North wall head",
+    "body_name": "North wall head"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "man_w",
+    "width": "1.75 in",
+    "height": "man_h",
+    "corner": [
+     "GW/2 - man_x - man_w/2",
+     "-GD/2 - 1.75 in",
+     "0"
+    ],
+    "name": "Man door",
+    "body_name": "Man door"
    }
   },
   {
    "command": "solid.box",
    "params": {
     "length": "wall_t",
-    "width": "GD + wall_t",
-    "height": "GH + 3.5 in",
+    "width": "GD/2 - door_w/2",
+    "height": "GH + 2*lw",
     "corner": [
-     "GW/2",
-     "-GD/2 - wall_t",
-     "0"
-    ],
-    "name": "Side wall",
-    "body_name": "Side wall"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "length": "GW/2 - door_w/2",
-    "width": "wall_t",
-    "height": "GH + 3.5 in",
-    "corner": [
-     "-GW/2",
-     "-GD/2 - wall_t",
-     "0"
-    ],
-    "name": "Front pier L",
-    "body_name": "Front pier L"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "length": "GW/2 - door_w/2",
-    "width": "wall_t",
-    "height": "GH + 3.5 in",
-    "corner": [
+     "-GW/2 - wall_t",
      "door_w/2",
-     "-GD/2 - wall_t",
      "0"
     ],
-    "name": "Front pier R",
-    "body_name": "Front pier R"
+    "name": "West pier S",
+    "body_name": "West pier S"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "door_w",
-    "width": "wall_t",
-    "height": "GH + 3.5 in - door_h",
+    "length": "wall_t",
+    "width": "GD/2 - door_w/2 + wall_t",
+    "height": "GH + 2*lw",
     "corner": [
-     "-door_w/2",
+     "-GW/2 - wall_t",
      "-GD/2 - wall_t",
+     "0"
+    ],
+    "name": "West pier N",
+    "body_name": "West pier N"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "wall_t",
+    "width": "door_w",
+    "height": "GH + 2*lw - door_h",
+    "corner": [
+     "-GW/2 - wall_t",
+     "-door_w/2",
      "door_h"
     ],
-    "name": "Door header",
-    "body_name": "Door header"
+    "name": "West header",
+    "body_name": "West header"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
+    "length": "0.5 in",
+    "width": "46 in",
+    "height": "42 in",
+    "corner": [
+     "GW/2 - 0.5 in",
+     "-23 in",
+     "42 in"
+    ],
+    "name": "East window",
+    "body_name": "East window"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "lt",
+    "width": "GD",
+    "height": "7.25 in",
     "corner": [
      "-GW/2",
      "-GD/2",
      "GH"
     ],
-    "name": "Truss chord 1",
-    "body_name": "Truss chord 1"
+    "name": "Joist 1",
+    "body_name": "Joist 1"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
+    "length": "lt",
+    "width": "GD",
+    "height": "7.25 in",
     "corner": [
-     "-GW/2",
-     "-GD/2 + 1*24 in - lt/2",
+     "-GW/2 + 1*24 in - lt/2",
+     "-GD/2",
      "GH"
     ],
-    "name": "Truss chord 2",
-    "body_name": "Truss chord 2"
+    "name": "Joist 2",
+    "body_name": "Joist 2"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
+    "length": "lt",
+    "width": "GD",
+    "height": "7.25 in",
     "corner": [
-     "-GW/2",
-     "-GD/2 + 2*24 in - lt/2",
+     "-GW/2 + 2*24 in - lt/2",
+     "-GD/2",
      "GH"
     ],
-    "name": "Truss chord 3",
-    "body_name": "Truss chord 3"
+    "name": "Joist 3",
+    "body_name": "Joist 3"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
+    "length": "lt",
+    "width": "GD",
+    "height": "7.25 in",
     "corner": [
-     "-GW/2",
-     "-GD/2 + 3*24 in - lt/2",
+     "-GW/2 + 3*24 in - lt/2",
+     "-GD/2",
      "GH"
     ],
-    "name": "Truss chord 4",
-    "body_name": "Truss chord 4"
+    "name": "Joist 4",
+    "body_name": "Joist 4"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
+    "length": "lt",
+    "width": "GD",
+    "height": "7.25 in",
     "corner": [
-     "-GW/2",
-     "-GD/2 + 4*24 in - lt/2",
+     "-GW/2 + 4*24 in - lt/2",
+     "-GD/2",
      "GH"
     ],
-    "name": "Truss chord 5",
-    "body_name": "Truss chord 5"
+    "name": "Joist 5",
+    "body_name": "Joist 5"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
+    "length": "lt",
+    "width": "GD",
+    "height": "7.25 in",
     "corner": [
-     "-GW/2",
-     "-GD/2 + 5*24 in - lt/2",
+     "-GW/2 + 5*24 in - lt/2",
+     "-GD/2",
      "GH"
     ],
-    "name": "Truss chord 6",
-    "body_name": "Truss chord 6"
+    "name": "Joist 6",
+    "body_name": "Joist 6"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
+    "length": "lt",
+    "width": "GD",
+    "height": "7.25 in",
     "corner": [
-     "-GW/2",
-     "-GD/2 + 6*24 in - lt/2",
+     "-GW/2 + 6*24 in - lt/2",
+     "-GD/2",
      "GH"
     ],
-    "name": "Truss chord 7",
-    "body_name": "Truss chord 7"
+    "name": "Joist 7",
+    "body_name": "Joist 7"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
+    "length": "lt",
+    "width": "GD",
+    "height": "7.25 in",
     "corner": [
-     "-GW/2",
-     "-GD/2 + 7*24 in - lt/2",
+     "-GW/2 + 7*24 in - lt/2",
+     "-GD/2",
      "GH"
     ],
-    "name": "Truss chord 8",
-    "body_name": "Truss chord 8"
+    "name": "Joist 8",
+    "body_name": "Joist 8"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
+    "length": "lt",
+    "width": "GD",
+    "height": "7.25 in",
     "corner": [
-     "-GW/2",
-     "-GD/2 + 8*24 in - lt/2",
+     "-GW/2 + 8*24 in - lt/2",
+     "-GD/2",
      "GH"
     ],
-    "name": "Truss chord 9",
-    "body_name": "Truss chord 9"
+    "name": "Joist 9",
+    "body_name": "Joist 9"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
+    "length": "lt",
+    "width": "GD",
+    "height": "7.25 in",
     "corner": [
-     "-GW/2",
-     "-GD/2 + 9*24 in - lt/2",
+     "-GW/2 + 9*24 in - lt/2",
+     "-GD/2",
      "GH"
     ],
-    "name": "Truss chord 10",
-    "body_name": "Truss chord 10"
+    "name": "Joist 10",
+    "body_name": "Joist 10"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
+    "length": "lt",
+    "width": "GD",
+    "height": "7.25 in",
     "corner": [
-     "-GW/2",
-     "-GD/2 + 10*24 in - lt/2",
+     "GW/2 - lt",
+     "-GD/2",
      "GH"
     ],
-    "name": "Truss chord 11",
-    "body_name": "Truss chord 11"
+    "name": "Joist 11",
+    "body_name": "Joist 11"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
-    "corner": [
-     "-GW/2",
-     "-GD/2 + 11*24 in - lt/2",
-     "GH"
-    ],
-    "name": "Truss chord 12",
-    "body_name": "Truss chord 12"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "length": "GW",
-    "width": "lt",
-    "height": "lw",
-    "corner": [
-     "-GW/2",
-     "-GD/2 + 12*24 in - lt/2",
-     "GH"
-    ],
-    "name": "Truss chord 13",
-    "body_name": "Truss chord 13"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "length": "door_w",
-    "width": "door_h",
+    "length": "door_h",
+    "width": "door_w",
     "height": "1.75 in",
     "corner": [
+     "-GW/2 + 8 in",
      "-door_w/2",
-     "-GD/2 + 8 in",
      "door_h + 4 in"
     ],
     "name": "Garage door (open)",
@@ -2005,271 +2051,61 @@
   {
    "command": "solid.box",
    "params": {
-    "length": "1.5 in",
-    "width": "door_h + 14 in",
+    "length": "door_h + 14 in",
+    "width": "1.5 in",
     "height": "2 in",
     "corner": [
-     "(door_w/2 + 0.25 in)",
-     "-GD/2 + 2 in",
+     "-GW/2 + 2 in",
+     "door_w/2 + 0.25 in",
      "door_h + 4 in"
     ],
-    "name": "Door track R",
-    "body_name": "Door track R"
+    "name": "Door track S",
+    "body_name": "Door track S"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "1.5 in",
-    "width": "2 in",
+    "length": "2 in",
+    "width": "1.5 in",
     "height": "door_h",
     "corner": [
-     "(door_w/2 + 0.25 in)",
-     "-GD/2",
+     "-GW/2",
+     "door_w/2 + 0.25 in",
      "0"
     ],
-    "name": "Door track vert R",
-    "body_name": "Door track vert R"
+    "name": "Door track vert S",
+    "body_name": "Door track vert S"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "1.5 in",
-    "width": "door_h + 14 in",
+    "length": "door_h + 14 in",
+    "width": "1.5 in",
     "height": "2 in",
     "corner": [
-     "-(door_w/2 + 0.25 in) - 1.5 in",
-     "-GD/2 + 2 in",
+     "-GW/2 + 2 in",
+     "-door_w/2 - 1.75 in",
      "door_h + 4 in"
     ],
-    "name": "Door track L",
-    "body_name": "Door track L"
+    "name": "Door track N",
+    "body_name": "Door track N"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": "1.5 in",
-    "width": "2 in",
+    "length": "2 in",
+    "width": "1.5 in",
     "height": "door_h",
     "corner": [
-     "-(door_w/2 + 0.25 in) - 1.5 in",
-     "-GD/2",
+     "-GW/2",
+     "-door_w/2 - 1.75 in",
      "0"
     ],
-    "name": "Door track vert L",
-    "body_name": "Door track vert L"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "length": "1.5 in",
-    "width": "door_h + 3.5 ft",
-    "height": "1.5 in",
-    "corner": [
-     "-0.75 in",
-     "-GD/2",
-     "door_h + 14 in"
-    ],
-    "name": "Opener rail",
-    "body_name": "Opener rail"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "length": "15 in",
-    "width": "20 in",
-    "height": "8 in",
-    "corner": [
-     "-7.5 in",
-     "-GD/2 + door_h + 3.5 ft",
-     "door_h + 10 in"
-    ],
-    "name": "Opener",
-    "body_name": "Opener"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "length": "74 in",
-    "width": "190 in",
-    "height": "28 in",
-    "corner": [
-     "4 ft - 37 in",
-     "GD/2 - 30 in - 190 in",
-     "11 in"
-    ],
-    "name": "Car R body",
-    "body_name": "Car R body"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "length": "64 in",
-    "width": "100 in",
-    "height": "19 in",
-    "corner": [
-     "4 ft - 32 in",
-     "GD/2 - 30 in - 190 in + 30 in",
-     "39 in"
-    ],
-    "name": "Car R cabin",
-    "body_name": "Car R cabin"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "27 in",
-    "height": "9 in",
-    "base": [
-     "4 ft + -38 in",
-     "GD/2 - 30 in - 190 in + 36 in",
-     "13.5 in"
-    ],
-    "axis": "X",
-    "name": "Car R wheel 1",
-    "body_name": "Car R wheel 1"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "27 in",
-    "height": "9 in",
-    "base": [
-     "4 ft + 29 in",
-     "GD/2 - 30 in - 190 in + 36 in",
-     "13.5 in"
-    ],
-    "axis": "X",
-    "name": "Car R wheel 2",
-    "body_name": "Car R wheel 2"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "27 in",
-    "height": "9 in",
-    "base": [
-     "4 ft + -38 in",
-     "GD/2 - 30 in - 190 in + 150 in",
-     "13.5 in"
-    ],
-    "axis": "X",
-    "name": "Car R wheel 3",
-    "body_name": "Car R wheel 3"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "27 in",
-    "height": "9 in",
-    "base": [
-     "4 ft + 29 in",
-     "GD/2 - 30 in - 190 in + 150 in",
-     "13.5 in"
-    ],
-    "axis": "X",
-    "name": "Car R wheel 4",
-    "body_name": "Car R wheel 4"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "length": "74 in",
-    "width": "190 in",
-    "height": "28 in",
-    "corner": [
-     "-4 ft - 37 in",
-     "GD/2 - 30 in - 190 in",
-     "11 in"
-    ],
-    "name": "Car L body",
-    "body_name": "Car L body"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "length": "64 in",
-    "width": "100 in",
-    "height": "19 in",
-    "corner": [
-     "-4 ft - 32 in",
-     "GD/2 - 30 in - 190 in + 30 in",
-     "39 in"
-    ],
-    "name": "Car L cabin",
-    "body_name": "Car L cabin"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "27 in",
-    "height": "9 in",
-    "base": [
-     "-4 ft + -38 in",
-     "GD/2 - 30 in - 190 in + 36 in",
-     "13.5 in"
-    ],
-    "axis": "X",
-    "name": "Car L wheel 1",
-    "body_name": "Car L wheel 1"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "27 in",
-    "height": "9 in",
-    "base": [
-     "-4 ft + 29 in",
-     "GD/2 - 30 in - 190 in + 36 in",
-     "13.5 in"
-    ],
-    "axis": "X",
-    "name": "Car L wheel 2",
-    "body_name": "Car L wheel 2"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "27 in",
-    "height": "9 in",
-    "base": [
-     "-4 ft + -38 in",
-     "GD/2 - 30 in - 190 in + 150 in",
-     "13.5 in"
-    ],
-    "axis": "X",
-    "name": "Car L wheel 3",
-    "body_name": "Car L wheel 3"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "27 in",
-    "height": "9 in",
-    "base": [
-     "-4 ft + 29 in",
-     "GD/2 - 30 in - 190 in + 150 in",
-     "13.5 in"
-    ],
-    "axis": "X",
-    "name": "Car L wheel 4",
-    "body_name": "Car L wheel 4"
+    "name": "Door track vert N",
+    "body_name": "Door track vert N"
    }
   },
   {
@@ -2278,8 +2114,8 @@
     "diameter": "15 in",
     "height": "58 in",
     "base": [
-     "10 ft",
-     "-GD/2 + 30 in",
+     "xi - 14 in",
+     "0",
      "0"
     ],
     "axis": "Z",
@@ -2292,8 +2128,8 @@
    "params": {
     "diameter": "10 in",
     "center": [
-     "10 ft",
-     "-GD/2 + 30 in",
+     "xi - 14 in",
+     "0",
      "64 in"
     ],
     "name": "Person head",
@@ -2458,10 +2294,8 @@
    "command": "appearance.assign",
    "params": {
     "bodies": [
-     "Strongback Out",
-     "Block blocking Out",
-     "Strongback In",
-     "Block blocking In"
+     "Hinge strongback",
+     "Lift blocking"
     ],
     "color": "#c49a5c"
    }
@@ -2471,9 +2305,10 @@
    "params": {
     "bodies": [
      "Lift line Out",
+     "Lead Out",
      "Lift line In",
+     "Lead In",
      "Lead across",
-     "Lead forward",
      "Lead down",
      "Tackle part 1",
      "Tackle part 2",
@@ -2495,40 +2330,7 @@
    "command": "appearance.assign",
    "params": {
     "bodies": [
-     "Back wall",
-     "Side wall",
-     "Front pier L",
-     "Front pier R",
-     "Door header"
-    ],
-    "color": "#ebe7df"
-   }
-  },
-  {
-   "command": "appearance.assign",
-   "params": {
-    "bodies": [
-     "Truss chord 1",
-     "Truss chord 2",
-     "Truss chord 3",
-     "Truss chord 4",
-     "Truss chord 5",
-     "Truss chord 6",
-     "Truss chord 7",
-     "Truss chord 8",
-     "Truss chord 9",
-     "Truss chord 10",
-     "Truss chord 11",
-     "Truss chord 12",
-     "Truss chord 13"
-    ],
-    "color": "#c9a46a"
-   }
-  },
-  {
-   "command": "appearance.assign",
-   "params": {
-    "bodies": [
+     "Man door",
      "Garage door (open)"
     ],
     "color": "#f5f5f2"
@@ -2538,58 +2340,56 @@
    "command": "appearance.assign",
    "params": {
     "bodies": [
-     "Door track R",
-     "Door track vert R",
-     "Door track L",
-     "Door track vert L",
-     "Opener rail"
+     "East wall",
+     "South wall",
+     "North wall W",
+     "North wall E",
+     "North wall head",
+     "West pier S",
+     "West pier N",
+     "West header"
+    ],
+    "color": "#e3dccd"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "East window"
+    ],
+    "color": "#9fc2dc"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Joist 1",
+     "Joist 2",
+     "Joist 3",
+     "Joist 4",
+     "Joist 5",
+     "Joist 6",
+     "Joist 7",
+     "Joist 8",
+     "Joist 9",
+     "Joist 10",
+     "Joist 11"
+    ],
+    "color": "#c9a46a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Door track S",
+     "Door track vert S",
+     "Door track N",
+     "Door track vert N"
     ],
     "color": "#9aa0a6"
-   }
-  },
-  {
-   "command": "appearance.assign",
-   "params": {
-    "bodies": [
-     "Opener"
-    ],
-    "color": "#5d6166"
-   }
-  },
-  {
-   "command": "appearance.assign",
-   "params": {
-    "bodies": [
-     "Car R body",
-     "Car R cabin"
-    ],
-    "color": "#4f6f94"
-   }
-  },
-  {
-   "command": "appearance.assign",
-   "params": {
-    "bodies": [
-     "Car R wheel 1",
-     "Car R wheel 2",
-     "Car R wheel 3",
-     "Car R wheel 4",
-     "Car L wheel 1",
-     "Car L wheel 2",
-     "Car L wheel 3",
-     "Car L wheel 4"
-    ],
-    "color": "#26272a"
-   }
-  },
-  {
-   "command": "appearance.assign",
-   "params": {
-    "bodies": [
-     "Car L body",
-     "Car L cabin"
-    ],
-    "color": "#8b8f94"
    }
   },
   {

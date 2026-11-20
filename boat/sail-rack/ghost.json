@@ -11,18 +11,16 @@
    "command": "solid.remove",
    "params": {
     "bodies": [
-     "Car L body",
-     "Car L cabin",
-     "Car L wheel 1",
-     "Car L wheel 2",
-     "Car L wheel 3",
-     "Car L wheel 4",
-     "Car R body",
-     "Car R cabin",
-     "Car R wheel 1",
-     "Car R wheel 2",
-     "Car R wheel 3",
-     "Car R wheel 4"
+     "West pier S",
+     "West pier N",
+     "West header",
+     "Garage door (open)",
+     "Door track S",
+     "Door track N",
+     "Door track vert S",
+     "Door track vert N",
+     "Person",
+     "Person head"
     ]
    }
   },

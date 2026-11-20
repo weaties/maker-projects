@@ -11,17 +11,18 @@
    "command": "solid.remove",
    "params": {
     "bodies": [
-     "Car R body",
-     "Car R cabin",
-     "Car R wheel 1",
-     "Car R wheel 2",
-     "Car R wheel 3",
-     "Car R wheel 4",
      "Sail Jib 1",
      "End gate",
-     "Front pier L",
-     "Front pier R",
-     "Door header"
+     "Man door",
+     "South wall",
+     "West pier S",
+     "West pier N",
+     "West header",
+     "Garage door (open)",
+     "Door track S",
+     "Door track N",
+     "Door track vert S",
+     "Door track vert N"
     ]
    }
   },
@@ -29,38 +30,19 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": "tube_d",
-    "height": "35 in",
+    "height": "185 in",
     "axis": [
      0,
-     0.9876883405951378,
-     0.15643446504023087
+     -0.9876883405951378,
+     -0.15643446504023087
     ],
     "base": [
      "xb - 2.5*tube_d",
-     "yf + 6 in",
-     "z0 - 28 in"
+     "yf + 30 in",
+     "z0 - 23.5 in"
     ],
-    "name": "Loading bag in",
-    "body_name": "Loading bag in"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "tube_d",
-    "height": "150 in",
-    "axis": [
-     -0.40518888735174685,
-     -0.9100691413693562,
-     -0.08715574274765817
-    ],
-    "base": [
-     "xb - 2.5*tube_d",
-     "yf + 6 in",
-     "z0 - 28 in"
-    ],
-    "name": "Loading bag out",
-    "body_name": "Loading bag out"
+    "name": "Loading bag",
+    "body_name": "Loading bag"
    }
   },
   {
@@ -71,19 +53,18 @@
      "Person head"
     ],
     "translate": [
-     "-42 in",
-     "-91 in",
+     "xb - 2.5*tube_d - xi + 14 in + 20 in",
+     "-GD/2 - 100 in",
      0
     ],
-    "name": "Person to driveway"
+    "name": "Person outside"
    }
   },
   {
    "command": "appearance.assign",
    "params": {
     "bodies": [
-     "Loading bag in",
-     "Loading bag out"
+     "Loading bag"
     ],
     "color": "#f4f2ea"
    }

@@ -1,49 +1,49 @@
 # BT-001 · J105 sail rack (tilting, ceiling-hung)
 
 A ceiling rack in Alex and Victoria's garage for the J105's full race inventory and the boat's
-cushions. It works like the one at the North Sails loft. The rack hangs along the right-hand side
-wall and hinges at the back wall end. A line through two blocks in the joist bay, led to a tackle
-and cleat on the wall, lowers the door end 9° so bags can be slid in from the doorway, then hauls
-it back up flat against the ceiling.
+cushions. It works like the one at the North Sails loft. The rack runs north–south under the
+ceiling joists, about 4′ off the east wall (the wall away from the garage door). It's hinged at
+the south wall and lined up on the man door in the north wall. A line through two blocks in the
+joist bay, led to a tackle and cleat on the north wall, lowers the north end 9°. Bags then slide
+straight in from outside through the man door, and the line hauls it back up flat.
 
 | | |
 |---|---|
-| Status | concept: sizes ASSUMED, waiting on garage measurements |
+| Status | concept v2: room from a Polycam scan; ceiling height and door offset to be confirmed |
 | Process | site-built lumber (no CNC) |
 | Material | 2x4 SPF frame, 1x4 floor slats and diagonal braces, steel hinge brackets, ½" pin |
-| Hardware | 2 hinge brackets + ½" bolts, 2 eye bolts, 3 blocks, 4:1 tackle or brake winch, cleat, 2 safety hooks/chains, lags into truss chords |
-| Key dims | rack 18′6″ × 40″ × 28″; 6′6″ clear under it stowed; door end lowers to 3′8″ |
+| Hardware | 2 hinge brackets + ½" bolts, 2 eye bolts, 3 blocks, 4:1 tackle or brake winch, cleat, 2 safety hooks/chains, lags into the joists |
+| Key dims | rack 18′ × 40″ × 28″; 6′3″ clear under it stowed; north end lowers to 3′6″, 3′6″ from the north wall |
 
 ## Requirements
 - Holds 4 rolled sails (Ø12″ × 15′5″ tubes: 2 mains, 2 jibs), 3 spinnaker bags, and about 8 cushions.
-  All sizes **unverified**: measure the longest and fattest bag. `tube_L` and `tube_d` drive the rack.
-- Garage **assumed** 24′ × 24′ with a 9′ ceiling to the underside of exposed truss chords at 24″ o.c.,
-  and one 16′ sectional door centred on the front wall. The rack must clear the door's horizontal
-  track: it needs **≥ 46″ from the side wall to the track**, and this layout leaves about 3½″ to spare.
-- Loading: the free end stops about 5½′ from the door wall, behind the 4′ wall pier, so a bag
-  can't go in dead straight. It goes in at about 25° through the door opening with the right-hand
-  car backed out. Rolled bags bend enough for this. Take the end gate out first.
-- Loads (estimated): rack about 175 lb of lumber, plus about 200 lb of sails and cushions, so about
-  375 lb in all. About 95 lb on each hinge and each lift line, and about 60 lb on the hauling part
-  through 4:1. A brake winch (trailer-winch type) is easier and holds by itself.
-- Trusses are usually designed for 10 psf on the bottom chord (light attic storage). This load is
-  about 6 psf over the footprint, but the point loads at the hinges and blocks go through
-  strongbacks lagged across 2–3 chords. Check the truss tags or ask the builder.
+  Bag sizes are **unverified**: measure the longest and fattest bag. `tube_L` and `tube_d` drive the rack.
+- Room (Polycam scan, 2026-11-19): 19′10″–19′11″ E–W × 21′6.6″ N–S. The ceiling reads 8′8.9″–9′6.2″,
+  and the model uses the lowest (**measure at the rack**). Garage door opening is about 15′3″ in the
+  west wall. Man door is 2′9.5″ × 6′11″ in the north wall, centre about 70″ from the east wall
+  (**measure**). Window is in the east wall. Joists look north–south in the photos (**confirm**, plus spacing).
+- Clearances: about 56″ from the open garage door. The lowered end stops 42″ from the north wall,
+  so a 33½″ inswing man door still opens.
+- Loads (estimated): rack about 175 lb plus about 200 lb of sails and cushions, so about 375 lb.
+  About 95 lb on each hinge and each lift line, and about 60 lb on the hauling part through 4:1
+  (a brake winch is easier). Hinge and block loads go into the joists through a strongback and
+  blocking that span several joists.
 - Safety: 2 hooks or chains hold the stowed rack so the rope isn't the only support, and a stop
   strap limits how far it can drop.
+- The scan files contain the street address. They stay out of this public repo.
 
 ## Files
 - `sail-rack.json`: source of truth (SolidCraft script). The `tilt` parameter sets the angle: 0 = stowed, 9 deg = loading.
 - `stowed-view.json`, `loading.json`, `ghost.json`: view variants run on top of the design by `build.sh`
-  (left car removed and door closed / rack lowered with a bag going in / lowered with a ghost of the stowed position).
+  (south and west walls out / lowered with a bag going in through the man door / lowered with a ghost of the stowed position).
 - `annotate.py`: dimension callouts on the two orthographic views → `out/elev-end.png`, `out/elev-side.png`.
-- `./build.sh` regenerates everything; `out/render-*.png` are the path-traced pictures (skipped with `--fast`).
+- `./build.sh` regenerates everything (shaded views; path-traced renders of this scene show face striping in 0.43).
 
-## Questions for the garage owners
-1. Inside width and depth of the garage, and ceiling height to the bottom of the truss chords.
-2. Door width, and the distance from the right-hand side wall to the door's horizontal track.
-3. Which way the trusses run, and their spacing.
-4. Anything already on that side wall or ceiling (lights, opener rail, shelves, a side door)?
+## To check on site
+1. Ceiling height to the bottom of the joists along the rack line.
+2. East wall to the man door centre (the rack lines up on it), and which way the door swings.
+3. Joist direction, size and spacing; the ceiling light position.
 
 ## Log
 - 2026-11-18: v0 concept modelled for Alex and Victoria (side-wall location, 9° tilt, lumber frame).
+- 2026-11-19: v2 moved to the real room from a Polycam scan and photos: N–S under the joists, hinged at the south wall, aimed at the north man door; 18′ rack; cars removed.
