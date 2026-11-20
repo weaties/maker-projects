@@ -937,11 +937,11 @@
    "command": "solid.box",
    "params": {
     "length": "rack_W - 2*lt",
-    "width": "lw",
+    "width": "2*lt",
     "height": "lw",
     "corner": [
      "xa",
-     "-(yb - lw) - (lw)",
+     "-(yb - 4 in - 2*lt) - (2*lt)",
      "zt - lw"
     ],
     "name": "Hinge cross",
@@ -1059,7 +1059,7 @@
     "diameter": "1.25 in",
     "height": "1 in",
     "base": [
-     "xb + lt/2",
+     "xo + 1.25 in",
      "-(yf + 2 in)",
      "zt"
     ],
@@ -1074,7 +1074,7 @@
     "diameter": "1.25 in",
     "height": "1 in",
     "base": [
-     "xa - lt/2",
+     "xi - 1.25 in",
      "-(yf + 2 in)",
      "zt"
     ],
@@ -1525,7 +1525,7 @@
     "diameter": "2.5 in",
     "height": "1 in",
     "base": [
-     "xb + lt/2 - 0.5 in",
+     "xo + 1.25 in - 0.5 in",
      "-(yf + 2 in - 1.25 in)",
      "GH + lw - 1.25 in"
     ],
@@ -1540,7 +1540,7 @@
     "diameter": "0.375 in",
     "height": "GH + lw - 1.25 in - (hz + (yf + 2 in - hy)*sin(tilt) + (zt + 1 in - hz)*cos(tilt))",
     "base": [
-     "xb + lt/2",
+     "xo + 1.25 in",
      "-(hy + (yf + 2 in - hy)*cos(tilt) - (zt + 1 in - hz)*sin(tilt))",
      "hz + (yf + 2 in - hy)*sin(tilt) + (zt + 1 in - hz)*cos(tilt)"
     ],
@@ -1555,7 +1555,7 @@
     "diameter": "0.375 in",
     "height": "yf + 2 in - 1.25 in + GD/2 - 1 in",
     "base": [
-     "xb + lt/2",
+     "xo + 1.25 in",
      "-(-GD/2 + 1 in)",
      "GH + lw - 0.2 in"
     ],
@@ -1589,7 +1589,7 @@
     "diameter": "2.5 in",
     "height": "1 in",
     "base": [
-     "xa - lt/2 - 0.5 in",
+     "xi - 1.25 in - 0.5 in",
      "-(yf + 2 in - 1.25 in)",
      "GH + lw - 1.25 in"
     ],
@@ -1604,7 +1604,7 @@
     "diameter": "0.375 in",
     "height": "GH + lw - 1.25 in - (hz + (yf + 2 in - hy)*sin(tilt) + (zt + 1 in - hz)*cos(tilt))",
     "base": [
-     "xa - lt/2",
+     "xi - 1.25 in",
      "-(hy + (yf + 2 in - hy)*cos(tilt) - (zt + 1 in - hz)*sin(tilt))",
      "hz + (yf + 2 in - hy)*sin(tilt) + (zt + 1 in - hz)*cos(tilt)"
     ],
@@ -1619,7 +1619,7 @@
     "diameter": "0.375 in",
     "height": "yf + 2 in - 1.25 in + GD/2 - 1 in",
     "base": [
-     "xa - lt/2",
+     "xi - 1.25 in",
      "-(-GD/2 + 1 in)",
      "GH + lw - 0.2 in"
     ],
@@ -1911,9 +1911,9 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": "0.375 in",
-    "height": "GW/2 - 30 in - (xa - lt/2)",
+    "height": "GW/2 - 30 in - (xi - 1.25 in)",
     "base": [
-     "xa - lt/2",
+     "xi - 1.25 in",
      "-(-GD/2 + 1 in)",
      "GH + lw - 0.2 in"
     ],

@@ -26,9 +26,8 @@ straight in from outside through the man door, and the line hauls it back up fla
   hinge end swings about 3.5″ toward the south wall at 9°. With `back_gap` 6″ it clears by 2.5″ (v2 had 3″ and
   hit the wall by 1.1″). Free end to north wall: 39″ lowered, 35.9″ stowed, against a 33½″ man door swing.
   The stowed rack bottom (75″) is below the door top (83″), so an inswing door has only 2.3″ to spare when stowed.
-- Loads (estimated): rack about 175 lb plus about 200 lb of sails and cushions, so about 375 lb.
-  About 95 lb on each hinge and each lift line, and about 60 lb on the hauling part through 4:1
-  (a brake winch is easier). Hinge and block loads go into the joists through a strongback and
+- Loads (estimated from the cut list): rack about 220 lb plus about 200 lb of sails and cushions, so about 420 lb.
+  About 105 lb on each hinge and each lift line, and about 30 lb per lift line's share on the hauling part through 4:1. Hinge and block loads go into the joists through a strongback and
   blocking that span several joists.
 - South end lowers too (`tilt_s`), for the spinnaker bags. The pin normally sits in 2 ceiling hooks; the pin ends also hang on
   their own lines, led to a second 4:1 tackle on the south wall. Take the weight, lift the pin out, and the rack pivots on the
@@ -45,6 +44,14 @@ straight in from outside through the man door, and the line hauls it back up fla
 - `annotate.py`: dimension callouts on the two orthographic views → `out/elev-end.png`, `out/elev-side.png`.
 - `./build.sh` regenerates everything (shaded views; path-traced renders of this scene show face striping in 0.43).
 
+## Build plans
+`python3 plans.py` (run by `build.sh`) reads the parameters from `sail-rack.json` and writes
+`out/plan-1..5-*.svg|png` (side truss, floor frame, hinge and lift details, ceiling layout, rigging),
+`out/cut-list.md`, `out/shopping-list.md` (Home Depot model numbers) and `out/build-steps.md`.
+Build details that differ from the schematic model: hooks and pulley blocks hang from 2x4 blocking between the joists
+(low for the pin hooks, high for the blocks); north lift eyes are eye bolts through the top rails, eye outboard, so
+every line rises in the bay just outside the outer joists; the hinge cross sits 4″ in from the south end, clear of the pin.
+
 ## To check on site
 1. Ceiling height to the bottom of the joists along the rack line.
 2. East wall to the man door centre (the rack lines up on it), and which way the door swings.
@@ -56,3 +63,4 @@ straight in from outside through the man door, and the line hauls it back up fla
 - 2026-11-19: v2.1 hinge end moved to 6″ off the south wall: at 9° its bottom swung 1.1″ into the wall (DW spotted it).
 - 2026-11-19: v3 model axes fixed (+Y = north; v2 was mirrored, so the man door showed on the south). Rack three joists wide (52″) with the 4 tubes in one layer; 24″ tall instead of 28″, so 6′7″ headroom.
 - 2026-11-19: v4 south end can be lowered too, on its own lines and a south-wall tackle, for loading the spinnaker bags from the west side.
+- 2026-11-19: build plans: cut list, 5 drawings, Home Depot shopping list, build/install steps (plans.py). North lift eyes moved outboard of the rails; hinge cross moved clear of the pin.
