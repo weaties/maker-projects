@@ -12,7 +12,7 @@ straight in from outside through the man door, and the line hauls it back up fla
 | Status | concept v2: room from a Polycam scan; ceiling height and door offset to be confirmed |
 | Process | site-built lumber (no CNC) |
 | Material | 2x4 SPF frame, 1x4 floor slats and diagonal braces, steel hinge brackets, ½" pin |
-| Hardware | 2 hinge brackets + ½" bolts, 2 eye bolts, 3 blocks, 4:1 tackle or brake winch, cleat, 2 safety hooks/chains, lags into the joists |
+| Hardware | 2 pin hooks + ½" pin, 2 eye bolts, 6 blocks, two 4:1 tackles (north and south walls), 2 cleats, 2 safety hooks/chains, ply corner gussets, lags into the joists |
 | Key dims | rack 18′ × 52″ × 24″ (spans 3 joists at 24″ o.c.); 6′7″ clear under it stowed; north end lowers to 3′10″, 3′3″ from the north wall |
 
 ## Requirements
@@ -30,13 +30,17 @@ straight in from outside through the man door, and the line hauls it back up fla
   About 95 lb on each hinge and each lift line, and about 60 lb on the hauling part through 4:1
   (a brake winch is easier). Hinge and block loads go into the joists through a strongback and
   blocking that span several joists.
+- South end lowers too (`tilt_s`), for the spinnaker bags. The pin normally sits in 2 ceiling hooks; the pin ends also hang on
+  their own lines, led to a second 4:1 tackle on the south wall. Take the weight, lift the pin out, and the rack pivots on the
+  north lift eyes: at 9° the end bay floor is ~50″ up, 8.8″ off the south wall. The south bay has no west-side diagonal
+  (ply corner gussets instead), so bags go in from the side through a ~36″ × 17″ opening. Use one end at a time.
 - Safety: 2 hooks or chains hold the stowed rack so the rope isn't the only support, and a stop
   strap limits how far it can drop.
 - The scan files contain the street address. They stay out of this public repo.
 
 ## Files
 - `sail-rack.json`: source of truth (SolidCraft script). The `tilt` parameter sets the angle: 0 = stowed, 9 deg = loading.
-- `stowed-view.json`, `loading.json`, `ghost.json`: view variants run on top of the design by `build.sh`
+- `stowed-view.json`, `loading.json`, `ghost.json`, `kites.json` (south end lowered with a spinnaker bag going in): view variants run on top of the design by `build.sh`
   (south and west walls out / lowered with a bag going in through the man door / lowered with a ghost of the stowed position).
 - `annotate.py`: dimension callouts on the two orthographic views → `out/elev-end.png`, `out/elev-side.png`.
 - `./build.sh` regenerates everything (shaded views; path-traced renders of this scene show face striping in 0.43).
@@ -51,3 +55,4 @@ straight in from outside through the man door, and the line hauls it back up fla
 - 2026-11-19: v2 moved to the real room from a Polycam scan and photos: N–S under the joists, hinged at the south wall, aimed at the north man door; 18′ rack; cars removed.
 - 2026-11-19: v2.1 hinge end moved to 6″ off the south wall: at 9° its bottom swung 1.1″ into the wall (DW spotted it).
 - 2026-11-19: v3 model axes fixed (+Y = north; v2 was mirrored, so the man door showed on the south). Rack three joists wide (52″) with the 4 tubes in one layer; 24″ tall instead of 28″, so 6′7″ headroom.
+- 2026-11-19: v4 south end can be lowered too, on its own lines and a south-wall tackle, for loading the spinnaker bags from the west side.

@@ -165,7 +165,15 @@
    "params": {
     "name": "tilt",
     "expression": "0 deg",
-    "comment": "rack angle: 0 = stowed against the ceiling, 9 deg = lowered for loading"
+    "comment": "north (loading) end drop about the hinge pin: 0 = stowed, 9 deg = lowered to load sails"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tilt_s",
+    "expression": "0 deg",
+    "comment": "south (hinge) end drop about the north lift eyes: 0 = pin sitting in its ceiling hooks, 9 deg = lowered to load the spinnaker bags. Use one at a time"
    }
   },
   {
@@ -838,41 +846,6 @@
   {
    "command": "solid.box",
    "params": {
-    "length": "st",
-    "width": "dlen",
-    "height": "lw",
-    "corner": [
-     "xi - st",
-     "-(yf + lw/2 + 4*pp + pp/2 - dlen/2) - (dlen)",
-     "zb + rack_H/2 - lw/2"
-    ],
-    "name": "Brace In 5",
-    "body_name": "Brace In 5"
-   }
-  },
-  {
-   "command": "solid.move",
-   "params": {
-    "bodies": [
-     "Brace In 5"
-    ],
-    "axis": [
-     1,
-     0,
-     0
-    ],
-    "angle": "-(dang)",
-    "origin": [
-     0,
-     "-(yf + lw/2 + 4*pp + pp/2)",
-     "zb + rack_H/2"
-    ],
-    "name": "Brace In 5 angle"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
     "length": "rack_W - 2*lt",
     "width": "lt",
     "height": "lw",
@@ -1069,9 +1042,9 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": "0.5 in",
-    "height": "rack_W + 3 in",
+    "height": "rack_W + 6 in",
     "base": [
-     "xi - 1.5 in",
+     "xi - 3 in",
      "-(hy)",
      "hz"
     ],
@@ -1380,7 +1353,6 @@
      "Brace In 2",
      "Brace In 3",
      "Brace In 4",
-     "Brace In 5",
      "Floor joist 1",
      "Floor joist 2",
      "Floor joist 3",
@@ -1428,6 +1400,81 @@
    }
   },
   {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Top rail Out",
+     "Bottom rail Out",
+     "Post Out 1",
+     "Post Out 2",
+     "Post Out 3",
+     "Post Out 4",
+     "Post Out 5",
+     "Post Out 6",
+     "Brace Out 1",
+     "Brace Out 2",
+     "Brace Out 3",
+     "Brace Out 4",
+     "Brace Out 5",
+     "Top rail In",
+     "Bottom rail In",
+     "Post In 1",
+     "Post In 2",
+     "Post In 3",
+     "Post In 4",
+     "Post In 5",
+     "Post In 6",
+     "Brace In 1",
+     "Brace In 2",
+     "Brace In 3",
+     "Brace In 4",
+     "Floor joist 1",
+     "Floor joist 2",
+     "Floor joist 3",
+     "Floor joist 4",
+     "Floor joist 5",
+     "Floor joist 6",
+     "Hinge cross",
+     "Slat 1",
+     "Slat 2",
+     "Slat 3",
+     "Slat 4",
+     "Slat 5",
+     "End gate",
+     "Hinge pin",
+     "Lift eye Out",
+     "Lift eye In",
+     "Sail Main 1",
+     "Sail Main 2",
+     "Sail Jib 1",
+     "Sail Jib 2",
+     "Cushion 1",
+     "Cushion 2",
+     "Cushion 3",
+     "Cushion 4",
+     "Cushion 5",
+     "Cushion 6",
+     "Cushion 7",
+     "Cushion 8",
+     "Kite 1",
+     "Kite 2",
+     "Kite 3"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-(-tilt_s)",
+    "origin": [
+     0,
+     "-(yf + 2 in)",
+     "zt + 1 in"
+    ],
+    "name": "Drop south end"
+   }
+  },
+  {
    "command": "solid.box",
    "params": {
     "length": "rack_W + 16 in",
@@ -1468,8 +1515,8 @@
      "-(hy - 2 in) - (4 in)",
      "hz - 2 in"
     ],
-    "name": "Hinge bracket Out",
-    "body_name": "Hinge bracket Out"
+    "name": "Pin hook Out",
+    "body_name": "Pin hook Out"
    }
   },
   {
@@ -1532,8 +1579,8 @@
      "-(hy - 2 in) - (4 in)",
      "hz - 2 in"
     ],
-    "name": "Hinge bracket In",
-    "body_name": "Hinge bracket In"
+    "name": "Pin hook In",
+    "body_name": "Pin hook In"
    }
   },
   {
@@ -1583,6 +1630,281 @@
     ],
     "name": "Lead In",
     "body_name": "Lead In"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rack_W + 16 in",
+    "width": "lt",
+    "height": "lw",
+    "corner": [
+     "xi - 8 in",
+     "-(hy + 1 in) - (lt)",
+     "GH + lw"
+    ],
+    "name": "South blocking",
+    "body_name": "South blocking"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.5 in",
+    "height": "1 in",
+    "base": [
+     "xo + 2.25 in - 0.5 in",
+     "-(hy - 1.25 in)",
+     "GH + lw - 1.25 in"
+    ],
+    "axis": "X",
+    "name": "South block Out",
+    "body_name": "South block Out"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "GH + lw - 2.5 in - (zt + 1 in - (hy - (yf + 2 in))*sin(tilt_s) + (hz - (zt + 1 in))*cos(tilt_s))",
+    "base": [
+     "xo + 2.25 in",
+     "-(yf + 2 in + (hy - (yf + 2 in))*cos(tilt_s) + (hz - (zt + 1 in))*sin(tilt_s))",
+     "zt + 1 in - (hy - (yf + 2 in))*sin(tilt_s) + (hz - (zt + 1 in))*cos(tilt_s)"
+    ],
+    "axis": "Z",
+    "name": "South line Out",
+    "body_name": "South line Out"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "GD/2 - 1 in - hy",
+    "base": [
+     "xo + 2.25 in",
+     "-(hy)",
+     "GH + lw - 0.2 in"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "name": "South lead Out",
+    "body_name": "South lead Out"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.5 in",
+    "height": "1 in",
+    "base": [
+     "xi - 2.25 in - 0.5 in",
+     "-(hy - 1.25 in)",
+     "GH + lw - 1.25 in"
+    ],
+    "axis": "X",
+    "name": "South block In",
+    "body_name": "South block In"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "GH + lw - 2.5 in - (zt + 1 in - (hy - (yf + 2 in))*sin(tilt_s) + (hz - (zt + 1 in))*cos(tilt_s))",
+    "base": [
+     "xi - 2.25 in",
+     "-(yf + 2 in + (hy - (yf + 2 in))*cos(tilt_s) + (hz - (zt + 1 in))*sin(tilt_s))",
+     "zt + 1 in - (hy - (yf + 2 in))*sin(tilt_s) + (hz - (zt + 1 in))*cos(tilt_s)"
+    ],
+    "axis": "Z",
+    "name": "South line In",
+    "body_name": "South line In"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "GD/2 - 1 in - hy",
+    "base": [
+     "xi - 2.25 in",
+     "-(hy)",
+     "GH + lw - 0.2 in"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "name": "South lead In",
+    "body_name": "South lead In"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "(xo + 2.25 in) - (xi - 20 in)",
+    "base": [
+     "xi - 20 in",
+     "-(GD/2 - 1 in)",
+     "GH + lw - 0.2 in"
+    ],
+    "axis": "X",
+    "name": "South lead across",
+    "body_name": "South lead across"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.5 in",
+    "height": "1 in",
+    "base": [
+     "xi - 20 in",
+     "-(GD/2 - 1.5 in)",
+     "GH + lw - 1.4 in"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "name": "South head block",
+    "body_name": "South head block"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "GH + lw - 0.2 in - 62 in",
+    "base": [
+     "xi - 20 in",
+     "-(GD/2 - 1 in)",
+     "62 in"
+    ],
+    "axis": "Z",
+    "name": "South lead down",
+    "body_name": "South lead down"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3 in",
+    "height": "1.25 in",
+    "base": [
+     "xi - 20 in + 1 in",
+     "-(GD/2 - 1.65 in)",
+     "60 in"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "name": "South tackle top",
+    "body_name": "South tackle top"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3 in",
+    "height": "1.25 in",
+    "base": [
+     "xi - 20 in + 1 in",
+     "-(GD/2 - 1.65 in)",
+     "40 in"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "name": "South tackle bottom",
+    "body_name": "South tackle bottom"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "20 in",
+    "base": [
+     "xi - 20 in + -0.6 in",
+     "-(GD/2 - 1 in)",
+     "40 in"
+    ],
+    "axis": "Z",
+    "name": "South tackle part 1",
+    "body_name": "South tackle part 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "20 in",
+    "base": [
+     "xi - 20 in + 0.6 in",
+     "-(GD/2 - 1 in)",
+     "40 in"
+    ],
+    "axis": "Z",
+    "name": "South tackle part 2",
+    "body_name": "South tackle part 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "0.375 in",
+    "height": "20 in",
+    "base": [
+     "xi - 20 in + 1.8 in",
+     "-(GD/2 - 1 in)",
+     "40 in"
+    ],
+    "axis": "Z",
+    "name": "South tackle part 3",
+    "body_name": "South tackle part 3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "7 in",
+    "width": "1.5 in",
+    "height": "1.5 in",
+    "corner": [
+     "xi - 20 in + 6 in",
+     "-(GD/2 - 1.5 in) - (1.5 in)",
+     "46 in"
+    ],
+    "name": "South cleat",
+    "body_name": "South cleat"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "18 in",
+    "width": "0.75 in",
+    "height": "40 in",
+    "corner": [
+     "xi - 20 in - 4 in",
+     "-(GD/2 - 0.75 in) - (0.75 in)",
+     "30 in"
+    ],
+    "name": "South wall plate",
+    "body_name": "South wall plate"
    }
   },
   {
@@ -2207,6 +2529,7 @@
      "Floor joist 5",
      "Floor joist 6",
      "Hinge cross",
+     "South wall plate",
      "Wall plate"
     ],
     "color": "#d8b37a"
@@ -2225,7 +2548,6 @@
      "Brace In 2",
      "Brace In 3",
      "Brace In 4",
-     "Brace In 5",
      "Slat 1",
      "Slat 2",
      "Slat 3",
@@ -2243,10 +2565,16 @@
      "Hinge pin",
      "Lift eye Out",
      "Lift eye In",
-     "Hinge bracket Out",
+     "South head block",
+     "South tackle top",
+     "South tackle bottom",
+     "South cleat",
+     "Pin hook Out",
      "Block Out",
-     "Hinge bracket In",
+     "Pin hook In",
      "Block In",
+     "South block Out",
+     "South block In",
      "Head block",
      "Tackle top",
      "Tackle bottom",
@@ -2339,7 +2667,8 @@
    "params": {
     "bodies": [
      "Hinge strongback",
-     "Lift blocking"
+     "Lift blocking",
+     "South blocking"
     ],
     "color": "#c49a5c"
    }
@@ -2352,6 +2681,15 @@
      "Lead Out",
      "Lift line In",
      "Lead In",
+     "South line Out",
+     "South lead Out",
+     "South line In",
+     "South lead In",
+     "South lead across",
+     "South lead down",
+     "South tackle part 1",
+     "South tackle part 2",
+     "South tackle part 3",
      "Lead across",
      "Lead down",
      "Tackle part 1",

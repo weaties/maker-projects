@@ -1,0 +1,66 @@
+{
+ "commands": [
+  {
+   "command": "parameters.change",
+   "params": {
+    "name": "tilt_s",
+    "expression": "9 deg"
+   }
+  },
+  {
+   "command": "solid.remove",
+   "params": {
+    "bodies": [
+     "Kite 1",
+     "West pier S",
+     "West pier N",
+     "West header",
+     "Garage door (open)",
+     "Door track S",
+     "Door track N",
+     "Door track vert S",
+     "Door track vert N"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "15.5 in",
+    "width": "24 in",
+    "height": "11 in",
+    "corner": [
+     "xi - 12 in",
+     "-(yb - 34 in) - (24 in)",
+     "54 in"
+    ],
+    "name": "Kite (loading)",
+    "body_name": "Kite (loading)"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Person",
+     "Person head"
+    ],
+    "translate": [
+     "-30 in",
+     "-(yb - 9 in)",
+     0
+    ],
+    "name": "Person at the south bay"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Kite (loading)"
+    ],
+    "color": "#b8322f"
+   }
+  }
+ ]
+}

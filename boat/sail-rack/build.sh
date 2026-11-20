@@ -17,12 +17,14 @@ for b in d['bodies']: print(f'  {b[\"name\"]:12} {b.get(\"volume_mm3\",0):10.1f}
 "$SC" run stowed-view.json --in "$NAME.sc" --save out/stowed.sc --quiet
 "$SC" run loading.json --in "$NAME.sc" --save out/loading.sc --quiet
 "$SC" run ghost.json --in "$NAME.sc" --save out/ghost.sc --quiet
+"$SC" run kites.json --in "$NAME.sc" --save out/kites.sc --quiet
 CAM_STOWED='{"target":[700,300,1600],"yaw":0.79,"pitch":0.08,"distance":7200,"fov":1.0}'
 CAM_LOADING='{"target":[1100,2700,1500],"yaw":2.79,"pitch":0.18,"distance":8200,"fov":0.9}'
 snap() { "$SC" snapshot "$1" --out "out/$2.png" --camera "$3" --width 1600 --height 1000 --no-grid --no-axes "${@:4}" >/dev/null; }
 NORTH=(--body "North wall W:opacity=0.25" --body "North wall E:opacity=0.25" --body "North wall head:opacity=0.25")
 snap out/stowed.sc view-stowed "$CAM_STOWED"
 snap out/loading.sc view-loading "$CAM_LOADING" "${NORTH[@]}"
+snap out/kites.sc view-kites '{"target":[500,-2450,1400],"yaw":1.85,"pitch":0.1,"distance":5200,"fov":1.0}'
 snap "$NAME.sc" view-end '{"target":[0,0,1400],"yaw":3.1416,"pitch":0,"distance":4900,"fov":0}' "${NORTH[@]}" --body "Man door:opacity=0.25"
 snap out/ghost.sc view-side '{"target":[0,0,1400],"yaw":1.5708,"pitch":0,"distance":7400,"fov":0}'
 uv run -q annotate.py
