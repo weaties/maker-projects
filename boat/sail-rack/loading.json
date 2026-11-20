@@ -33,13 +33,13 @@
     "height": "185 in",
     "axis": [
      0,
-     -0.9876883405951378,
+     0.9876883405951378,
      -0.15643446504023087
     ],
     "base": [
      "xb - 2.5*tube_d",
-     "yf + 30 in",
-     "z0 - 23.5 in"
+     "-(yf + 30 in)",
+     "z0 - 21.5 in"
     ],
     "name": "Loading bag",
     "body_name": "Loading bag"
@@ -54,7 +54,7 @@
     ],
     "translate": [
      "xb - 2.5*tube_d - xi + 14 in + 20 in",
-     "-GD/2 - 100 in",
+     "-(-GD/2 - 100 in)",
      0
     ],
     "name": "Person outside"

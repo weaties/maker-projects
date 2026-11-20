@@ -80,21 +80,21 @@
      "Cushion 4",
      "Cushion 5",
      "Cushion 6",
+     "Cushion 7",
+     "Cushion 8",
      "Kite 1",
      "Kite 2",
-     "Kite 3",
-     "Cushion 7",
-     "Cushion 8"
+     "Kite 3"
     ],
     "axis": [
      1,
      0,
      0
     ],
-    "angle": "-tilt",
+    "angle": "-(-tilt)",
     "origin": [
      0,
-     "hy",
+     "-(hy)",
      "hz"
     ],
     "copy": true,
@@ -151,11 +151,11 @@
      "Stowed Cushion 4",
      "Stowed Cushion 5",
      "Stowed Cushion 6",
+     "Stowed Cushion 7",
+     "Stowed Cushion 8",
      "Stowed Kite 1",
      "Stowed Kite 2",
-     "Stowed Kite 3",
-     "Stowed Cushion 7",
-     "Stowed Cushion 8"
+     "Stowed Kite 3"
     ],
     "name": "Stowed ghost"
    }
@@ -216,11 +216,11 @@
      "Stowed Cushion 4",
      "Stowed Cushion 5",
      "Stowed Cushion 6",
+     "Stowed Cushion 7",
+     "Stowed Cushion 8",
      "Stowed Kite 1",
      "Stowed Kite 2",
-     "Stowed Kite 3",
-     "Stowed Cushion 7",
-     "Stowed Cushion 8"
+     "Stowed Kite 3"
     ],
     "color": "#7a9cc6",
     "opacity": 0.22
