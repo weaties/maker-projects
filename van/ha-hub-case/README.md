@@ -65,7 +65,7 @@ standoffs with their counterbores, the +X wall with the port window, and an M3 i
 - `print.json` → `print/`: base (floor down) and lid (top face down), 3MF + STL.
 - `slice.json`: ASA, 4 walls, 25 % infill. On the X2D: base 4 h 30 m / 150 g, lid 1 h 55 m / 54 g, fit test 58 min / 19 g.
 - `fit.json` → `out/fit.sc` + `out/fit-*.png`: devices placed in the case + interference check.
-- `out/`: `snap-iso.png`, `snap-open.png` (lid ghosted), `snap-top-open.png`, `measure.json`.
+- `out/`: `snap-iso.png`, `fit-*.png`, `fittest.png`, `measure.json`.
 
 ## Parameters
 `W` 160, `D` 180, `H` 44, `wall` 3 (walls and floor), `corner_r` 6, `bay` 44.5, `side_clr` 1.5,
