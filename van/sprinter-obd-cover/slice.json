@@ -1,0 +1,15 @@
+{
+  "material": "ASA",
+  "plates": [
+    "print/sprinter-obd-cover.3mf",
+    "print/gauge-profile.3mf",
+    "print/gauge-outline-bottom.3mf",
+    "print/gauge-outline-top.3mf"
+  ],
+  "settings": {
+    "wall_loops": "4",
+    "sparse_infill_density": "20%",
+    "enable_support": "1",
+    "support_type": "tree(auto)"
+  }
+}

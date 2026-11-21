@@ -1,0 +1,402 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Cover"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "47 deg",
+    "origin": [
+     0,
+     14,
+     -180
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Cover"
+    ],
+    "translate": [
+     0,
+     52.8,
+     237.3
+    ]
+   }
+  },
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "print/sprinter-obd-cover.3mf",
+    "bodies": [
+     "Cover"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.export_stl",
+   "params": {
+    "path": "print/sprinter-obd-cover.stl",
+    "bodies": [
+     "Cover"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "inspect.measure",
+   "params": {
+    "bodies": [
+     "Cover"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Cover"
+    ],
+    "translate": [
+     0,
+     -52.8,
+     -237.3
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Cover"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-47 deg",
+    "origin": [
+     0,
+     14,
+     -180
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "rf",
+    "height": "5 mm",
+    "base": [
+     0,
+     "yap",
+     "-rf"
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "GaugeCyl",
+    "body_name": "ProfileGauge"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "rf - fl",
+    "height": "7 mm",
+    "base": [
+     -1,
+     "yap",
+     "-rf"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "ProfileGauge"
+    ],
+    "name": "GaugeDepth"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "rf",
+    "height": "7 mm",
+    "base": [
+     -1,
+     "yap",
+     "-rf - flz"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "ProfileGauge"
+    ],
+    "name": "GaugeDepthZ"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "9 mm",
+    "width": "yt - yb",
+    "height": "300 mm",
+    "center": [
+     2.5,
+     "(yt + yb)/2",
+     "-100 mm"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "ProfileGauge"
+    ],
+    "name": "GaugeEnds"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "ProfileGauge"
+    ],
+    "copy": true,
+    "translate": [
+     0,
+     0,
+     0
+    ],
+    "body_name": "ProfileGaugeTop"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "20 mm",
+    "width": "200 mm",
+    "height": "400 mm",
+    "center": [
+     2.5,
+     "(yt + yb)/2 - 100 mm",
+     "-100 mm"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "ProfileGauge"
+    ],
+    "name": "ProfileBottomHalf"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "20 mm",
+    "width": "200 mm",
+    "height": "400 mm",
+    "center": [
+     2.5,
+     "(yt + yb)/2 + 100 mm",
+     "-100 mm"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "ProfileGaugeTop"
+    ],
+    "name": "ProfileTopHalf"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "ProfileGauge",
+     "ProfileGaugeTop"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "90 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "ProfileGauge",
+     "ProfileGaugeTop"
+    ],
+    "translate": [
+     0,
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Planform",
+    "distance": "2 mm",
+    "operation": "new",
+    "name": "OutlineFrame",
+    "body_name": "OutlineGauge"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "PlanformInner",
+    "distance": "2 mm",
+    "operation": "cut",
+    "targets": [
+     "OutlineGauge"
+    ],
+    "name": "OutlineInner"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "xl - xr - 16 mm - 1 mm",
+    "width": "3 mm",
+    "height": "2 mm",
+    "corner": [
+     "xr + 16 mm + 0.5 mm",
+     "yb",
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "OutlineGauge"
+    ],
+    "name": "OutlineHingeBar"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "xl - xr - 2 mm",
+    "width": "3 mm",
+    "height": "2 mm",
+    "corner": [
+     "xr + 1 mm",
+     "(yt + yb)/2 - 3 mm",
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "OutlineGauge"
+    ],
+    "name": "OutlineMidBar"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "OutlineGauge"
+    ],
+    "copy": true,
+    "translate": [
+     0,
+     0,
+     0
+    ],
+    "body_name": "OutlineGaugeTop"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "200 mm",
+    "width": "200 mm",
+    "height": "10 mm",
+    "center": [
+     0,
+     "(yt + yb)/2 - 100 mm",
+     0
+    ],
+    "operation": "intersect",
+    "targets": [
+     "OutlineGauge"
+    ],
+    "name": "OutlineBottomHalf"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "200 mm",
+    "width": "200 mm",
+    "height": "10 mm",
+    "center": [
+     0,
+     "(yt + yb)/2 + 100 mm",
+     0
+    ],
+    "operation": "intersect",
+    "targets": [
+     "OutlineGaugeTop"
+    ],
+    "name": "OutlineTopHalf"
+   }
+  },
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "print/gauge-profile.3mf",
+    "bodies": [
+     "ProfileGauge",
+     "ProfileGaugeTop"
+    ],
+    "quality": "standard"
+   }
+  },
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "print/gauge-outline-bottom.3mf",
+    "bodies": [
+     "OutlineGauge"
+    ],
+    "quality": "standard"
+   }
+  },
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "print/gauge-outline-top.3mf",
+    "bodies": [
+     "OutlineGaugeTop"
+    ],
+    "quality": "standard"
+   }
+  },
+  {
+   "command": "inspect.measure",
+   "params": {
+    "bodies": [
+     "ProfileGauge",
+     "ProfileGaugeTop",
+     "OutlineGauge",
+     "OutlineGaugeTop"
+    ]
+   }
+  }
+ ]
+}

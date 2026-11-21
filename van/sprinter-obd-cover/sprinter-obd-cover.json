@@ -1,0 +1,602 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rf",
+    "expression": "180 mm",
+    "comment": "UNVERIFIED (scan/photo): outer radius of the face along the cover's length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yap",
+    "expression": "14 mm",
+    "comment": "UNVERIFIED: Y of the highest point of the face arc (arc axis is along X at Y=yap, Z=-rf)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "t",
+    "expression": "3 mm",
+    "comment": "wall thickness (OEM measured 3.12)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fl",
+    "expression": "29 mm",
+    "comment": "side flange depth, radial (OEM measured 28.3 / 29.9)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flz",
+    "expression": "35 mm",
+    "comment": "flange depth limit along Z, keeps the steep ends from growing deep walls"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xl",
+    "expression": "75 mm",
+    "comment": "UNVERIFIED (photo): X of the straight long side"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xr",
+    "expression": "-76 mm",
+    "comment": "UNVERIFIED (photo): X of the long side with the swept lip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yb",
+    "expression": "-131 mm",
+    "comment": "UNVERIFIED (photo): Y of the hinge end"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yt",
+    "expression": "159 mm",
+    "comment": "UNVERIFIED (photo): Y of the fastener end corner"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "st",
+    "expression": "2.78 mm",
+    "comment": "hinge strip thickness (OEM measured)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sw",
+    "expression": "70.5 mm",
+    "comment": "hinge strip length across the cover (OEM measured)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sx",
+    "expression": "-13 mm",
+    "comment": "UNVERIFIED (photo): X of the hinge strip centre"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sl",
+    "expression": "9 mm",
+    "comment": "UNVERIFIED: how far the hinge strip reaches past the hinge end, in Y"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fx",
+    "expression": "3 mm",
+    "comment": "UNVERIFIED (photo): X of the quarter-turn fastener"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fy",
+    "expression": "69 mm",
+    "comment": "UNVERIFIED (photo): Y of the quarter-turn fastener"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fd",
+    "expression": "16 mm",
+    "comment": "UNVERIFIED: hole for the OEM quarter-turn fastener"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rx",
+    "expression": "-32 mm",
+    "comment": "UNVERIFIED (van photo): X of the reader centre"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ry",
+    "expression": "100 mm",
+    "comment": "UNVERIFIED (van photo): Y of the reader centre"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rw",
+    "expression": "26 mm",
+    "comment": "UNVERIFIED: reader width across X (WiCAN Pro, photo ~23)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rl",
+    "expression": "66 mm",
+    "comment": "UNVERIFIED: reader length along Y (WiCAN Pro, ruler ~63)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rc",
+    "expression": "4 mm",
+    "comment": "clearance around the reader inside the blister"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bh",
+    "expression": "20 mm",
+    "comment": "UNVERIFIED: blister height above the face (how far the reader stands proud)"
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "ASA",
+    "density_g_cm3": 1.07
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "rf",
+    "height": "200 mm",
+    "base": [
+     "-100 mm",
+     "yap",
+     "-rf"
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "FaceCyl",
+    "body_name": "Cover"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "rf - fl",
+    "height": "210 mm",
+    "base": [
+     "-105 mm",
+     "yap",
+     "-rf"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "FlangeDepth"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "rf",
+    "height": "210 mm",
+    "base": [
+     "-105 mm",
+     "yap",
+     "-rf - flz"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "FlangeDepthZ"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Planform"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "xl",
+      "yb"
+     ],
+     [
+      "xl",
+      "yt - 73"
+     ],
+     [
+      "xl - 18",
+      "yt - 46"
+     ],
+     [
+      "xr + 2",
+      "yt"
+     ],
+     [
+      "xr",
+      "yb + 19"
+     ],
+     [
+      "xr + 16",
+      "yb"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Planform",
+    "distance": "300 mm",
+    "direction": "symmetric",
+    "operation": "intersect",
+    "targets": [
+     "Cover"
+    ],
+    "name": "Outline"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "rf - t",
+    "height": "210 mm",
+    "base": [
+     "-105 mm",
+     "yap",
+     "-rf"
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "CavityCyl",
+    "body_name": "Cavity"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "PlanformInner"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "xl + (-1.00000)*t + 0.0000*1 mm",
+      "yb + (1.00000)*t - 20 mm"
+     ],
+     [
+      "xl + (-1.00000)*t",
+      "yt - 73 + (-0.30278)*t"
+     ],
+     [
+      "xl - 18 + (-0.64666)*t",
+      "yt - 46 + (-0.83279)*t"
+     ],
+     [
+      "xr + 2 + (0.98964)*t",
+      "yt + (-1.40737)*t"
+     ],
+     [
+      "xr + (1.00270)*t",
+      "yb + 19 + (0.36177)*t"
+     ],
+     [
+      "xr + 16 + (0.46524)*t + 16.8421*1 mm",
+      "yb + (1.00000)*t - 20 mm"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "PlanformInner",
+    "distance": "300 mm",
+    "direction": "symmetric",
+    "operation": "intersect",
+    "targets": [
+     "Cavity"
+    ],
+    "name": "CavityOutline"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Cover",
+    "tools": [
+     "Cavity"
+    ],
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "rf - t + st",
+    "height": "sw",
+    "base": [
+     "sx - sw/2",
+     "yap",
+     "-rf"
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "StripCyl",
+    "body_name": "Strip"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "rf - t",
+    "height": "sw + 2 mm",
+    "base": [
+     "sx - sw/2 - 1 mm",
+     "yap",
+     "-rf"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Strip"
+    ],
+    "name": "StripInner"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "sw + 4 mm",
+    "width": "sl + 2 mm",
+    "height": "200 mm",
+    "center": [
+     "sx",
+     "yb - sl/2 + 1 mm",
+     "-100 mm"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Strip"
+    ],
+    "name": "StripLength"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Cover",
+    "tools": [
+     "Strip"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "rf + bh",
+    "height": "rw + 2*rc + 2*t",
+    "base": [
+     "rx - rw/2 - rc - t",
+     "yap",
+     "-rf"
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "BlisterCyl",
+    "body_name": "Blister"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "rf - t",
+    "height": "rw + 2*rc + 2*t + 2 mm",
+    "base": [
+     "rx - rw/2 - rc - t - 1 mm",
+     "yap",
+     "-rf"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Blister"
+    ],
+    "name": "BlisterUnder"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rw + 2*rc + 2*t + 4 mm",
+    "width": "rl + 2*rc + 2*t",
+    "height": "300 mm",
+    "center": [
+     "rx",
+     "ry",
+     "-50 mm"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Blister"
+    ],
+    "name": "BlisterFootprint"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Planform",
+    "distance": "300 mm",
+    "direction": "symmetric",
+    "operation": "intersect",
+    "targets": [
+     "Blister"
+    ],
+    "name": "BlisterOutline"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Cover",
+    "tools": [
+     "Blister"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "rf + bh - t",
+    "height": "rw + 2*rc",
+    "base": [
+     "rx - rw/2 - rc",
+     "yap",
+     "-rf"
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "PocketCyl",
+    "body_name": "Pocket"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rw + 2*rc + 4 mm",
+    "width": "rl + 2*rc",
+    "height": "300 mm",
+    "center": [
+     "rx",
+     "ry",
+     "-50 mm"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Pocket"
+    ],
+    "name": "PocketFootprint"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "PlanformInner",
+    "distance": "300 mm",
+    "direction": "symmetric",
+    "operation": "intersect",
+    "targets": [
+     "Pocket"
+    ],
+    "name": "PocketOutline"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Cover",
+    "tools": [
+     "Pocket"
+    ],
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "fd",
+    "height": "40 mm",
+    "base": [
+     "fx",
+     "fy - 20 mm*(fy - yap)/rf",
+     "-rf + sqrt(rf^2 - (fy - yap)^2) - 20 mm*sqrt(1 - ((fy - yap)/rf)^2)"
+    ],
+    "axis": [
+     0,
+     0.30556,
+     0.95217
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "FastenerHole"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "Cover"
+    ],
+    "material": "ASA"
+   }
+  }
+ ]
+}
