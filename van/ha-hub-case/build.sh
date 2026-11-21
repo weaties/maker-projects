@@ -26,4 +26,27 @@ if [[ -f plasma.json ]]; then
   for f in plasma/*.dxf; do [[ "$f" == *.r12.dxf ]] && continue
     uv run -q "$HUB/tools/plasma/check_dxf.py" "$f" --thickness "$PLASMA_T" --out "${f%.dxf}.r12.dxf"; done
 fi
+# Fit check (this part only): place the Pi 5 stack, router and cable plugs in the case, check interferences, render
+if [[ -f fit.json ]]; then
+  "$SC" run fit.json --in "$NAME.sc" --save out/fit.sc --results --quiet > out/fit-results.json
+  python3 - <<'PY'
+import json, sys
+def find(o):
+    if isinstance(o, dict):
+        if "interferences" in o: return o
+        o = list(o.values())
+    if isinstance(o, list):
+        for v in o:
+            r = find(v)
+            if r: return r
+r = find(json.load(open("out/fit-results.json")))
+for x in r["interferences"]: print(f"  INTERFERENCE {x['a']} <-> {x['b']}: {x.get('volume_mm3', 0):.2f} mm3")
+print(f"  fit check: {r['count']} interferences, {len(r.get('unchecked', []))} unchecked, {r['checked']} pairs")
+sys.exit(1 if r["count"] or r.get("unchecked") else 0)
+PY
+  for v in iso top; do "$SC" snapshot out/fit.sc --out "out/fit-$v.png" --view $v --width 1200 --height 900 --no-grid --no-axes \
+    --body Lid:opacity=0.15 --body Base:opacity=0.55 >/dev/null; done
+  "$SC" snapshot out/fit.sc --out out/fit-ports.png --camera '{"target":[80,-18,11],"yaw":-1.25,"pitch":0.2,"distance":95}' \
+    --width 1200 --height 800 --no-grid --no-axes --body Lid:opacity=0.15 >/dev/null
+fi
 echo done

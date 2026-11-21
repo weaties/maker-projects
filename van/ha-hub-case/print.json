@@ -1,9 +1,137 @@
-{"commands":[
- {"command":"file.export_3mf","params":{"path":"print/ha-hub-case-base.3mf","bodies":["Base"],"quality":"fine"}},
- {"command":"file.export_stl","params":{"path":"print/ha-hub-case-base.stl","bodies":["Base"],"quality":"fine"}},
- {"command":"solid.move","params":{"bodies":["Lid"],"axis":[1,0,0],"angle":"180 deg"}},
- {"command":"solid.move","params":{"bodies":["Lid"],"translate":[0,0,47]}},
- {"command":"file.export_3mf","params":{"path":"print/ha-hub-case-lid.3mf","bodies":["Lid"],"quality":"fine"}},
- {"command":"file.export_stl","params":{"path":"print/ha-hub-case-lid.stl","bodies":["Lid"],"quality":"fine"}},
- {"command":"inspect.measure","params":{"bodies":["Lid"]}}
-]}
+{
+ "commands": [
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "print/ha-hub-case-base.3mf",
+    "bodies": [
+     "Base"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.export_stl",
+   "params": {
+    "path": "print/ha-hub-case-base.stl",
+    "bodies": [
+     "Base"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Lid"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Lid"
+    ],
+    "translate": [
+     0,
+     0,
+     47
+    ]
+   }
+  },
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "print/ha-hub-case-lid.3mf",
+    "bodies": [
+     "Lid"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.export_stl",
+   "params": {
+    "path": "print/ha-hub-case-lid.stl",
+    "bodies": [
+     "Lid"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 65.5,
+    "width": 103,
+    "height": 19,
+    "center": [
+     47.75,
+     -3.5,
+     8.5
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Base"
+    ],
+    "name": "FitTestCrop"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 9,
+    "height": 10,
+    "base": [
+     40,
+     -50,
+     3
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "FitTestInsertStub"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     40,
+     -50,
+     13
+    ],
+    "diameter": "insert_d",
+    "depth": "insert_depth",
+    "name": "FitTestInsertHole"
+   }
+  },
+  {
+   "command": "inspect.measure",
+   "params": {
+    "bodies": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "print/ha-hub-case-fittest.3mf",
+    "bodies": [
+     "Base"
+    ],
+    "quality": "fine"
+   }
+  }
+ ]
+}

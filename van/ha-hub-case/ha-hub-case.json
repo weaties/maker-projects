@@ -187,6 +187,46 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "ant_t",
+    "expression": "7 mm",
+    "comment": "router antenna thickness, X (UNVERIFIED: from photos)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ant_w",
+    "expression": "16 mm",
+    "comment": "router antenna width, Y (UNVERIFIED)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ant_y",
+    "expression": "10 mm",
+    "comment": "antenna centre from the router's rear (non-port) end (UNVERIFIED)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ant_top",
+    "expression": "80 mm",
+    "comment": "deployed antenna tip above the router's base (UNVERIFIED)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ant_clr",
+    "expression": "1.5 mm",
+    "comment": "lid slot clearance around each antenna, per side"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "rail_h",
     "expression": "4 mm",
     "comment": "router rails: air channel under the router"
@@ -219,9 +259,9 @@
   {
    "command": "parameters.add",
    "params": {
-    "name": "pi_x0",
-    "expression": "-W/2 + wall + side_clr",
-    "comment": "Pi board edge (USB-C side) X"
+    "name": "pi_xe",
+    "expression": "W/2 - wall - 2",
+    "comment": "X of the Pi board's USB-C/HDMI edge (faces the +X wall; connectors stick out 1.63 past it)"
    }
   },
   {
@@ -236,7 +276,7 @@
    "command": "parameters.add",
    "params": {
     "name": "rcx",
-    "expression": "W/2 - wall - side_clr - router_w/2",
+    "expression": "-W/2 + wall + side_clr + router_w/2",
     "comment": "router centre X"
    }
   },
@@ -374,7 +414,7 @@
     "diameter": 7,
     "height": "standoff_h",
     "base": [
-     "pi_x0 + 3.5",
+     "pi_xe - 3.5",
      "pi_y0 + 3.5",
      "wall"
     ],
@@ -392,7 +432,7 @@
      "PiStandoff"
     ],
     "dir1": [
-     1,
+     -1,
      0,
      0
     ],
@@ -412,7 +452,7 @@
    "command": "solid.hole",
    "params": {
     "position": [
-     "pi_x0 + 3.5",
+     "pi_xe - 3.5",
      "pi_y0 + 3.5",
      "0"
     ],
@@ -431,7 +471,7 @@
      "PiScrew"
     ],
     "dir1": [
-     1,
+     -1,
      0,
      0
     ],
@@ -490,7 +530,7 @@
     "width": 6,
     "height": 14,
     "center": [
-     "rcx - router_w/2 - 3.5",
+     "rcx + router_w/2 + 3.5",
      "rcy - 40",
      "wall + 7"
     ],
@@ -498,7 +538,7 @@
     "targets": [
      "Base"
     ],
-    "name": "RouterTabL1"
+    "name": "RouterTabR1"
    }
   },
   {
@@ -508,7 +548,7 @@
     "width": 6,
     "height": 14,
     "center": [
-     "rcx - router_w/2 - 3.5",
+     "rcx + router_w/2 + 3.5",
      "rcy + 40",
      "wall + 7"
     ],
@@ -516,7 +556,7 @@
     "targets": [
      "Base"
     ],
-    "name": "RouterTabL2"
+    "name": "RouterTabR2"
    }
   },
   {
@@ -703,50 +743,22 @@
    "command": "sketch.create",
    "params": {
     "plane": "YZ",
-    "offset": "-W/2",
+    "offset": "W/2",
     "name": "PiPorts"
    }
   },
   {
-   "command": "sketch.slot.overall",
+   "command": "sketch.rectangle.rounded",
    "params": {
     "p0": [
-     -37.8,
-     11.2
+     -39.0,
+     5.9
     ],
     "p1": [
-     -24.8,
-     11.2
+     3.5,
+     14.9
     ],
-    "width": 8
-   }
-  },
-  {
-   "command": "sketch.slot.overall",
-   "params": {
-    "p0": [
-     -22.7,
-     11.2
-    ],
-    "p1": [
-     -10.7,
-     11.2
-    ],
-    "width": 7.5
-   }
-  },
-  {
-   "command": "sketch.slot.overall",
-   "params": {
-    "p0": [
-     -9.3,
-     11.2
-    ],
-    "p1": [
-     2.7,
-     11.2
-    ],
-    "width": 7.5
+    "radius": 2
    }
   },
   {
@@ -761,7 +773,8 @@
     "targets": [
      "Base"
     ],
-    "name": "PiPortCut"
+    "name": "PiPortCut",
+    "direction": "negative"
    }
   },
   {
@@ -1265,11 +1278,11 @@
    "command": "sketch.slot.overall",
    "params": {
     "p0": [
-     -68,
+     27,
      -36
     ],
     "p1": [
-     -27,
+     68,
      -36
     ],
     "width": 3
@@ -1319,12 +1332,12 @@
    "command": "sketch.slot.overall",
    "params": {
     "p0": [
-     0,
-     -70
+     -68,
+     -52
     ],
     "p1": [
-     68,
-     -70
+     0,
+     -52
     ],
     "width": 3
    }
@@ -1356,9 +1369,45 @@
      1,
      0
     ],
-    "count1": 18,
+    "count1": 15,
     "spacing1": "6 mm",
     "name": "RouterVents"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "ant_t + 2*ant_clr",
+    "width": "ant_w + 2*ant_clr",
+    "height": "lid_t + 2",
+    "center": [
+     "rcx + (router_w/2 - ant_t/2)",
+     "rcy - router_l/2 + ant_y",
+     "H + lid_t/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Lid"
+    ],
+    "name": "AntennaSlotR"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "ant_t + 2*ant_clr",
+    "width": "ant_w + 2*ant_clr",
+    "height": "lid_t + 2",
+    "center": [
+     "rcx - (router_w/2 - ant_t/2)",
+     "rcy - router_l/2 + ant_y",
+     "H + lid_t/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Lid"
+    ],
+    "name": "AntennaSlotL"
    }
   },
   {
@@ -1374,7 +1423,7 @@
    "params": {
     "text": "BIG AIR",
     "at": [
-     -47,
+     47,
      -61
     ],
     "height": 9,
@@ -1388,7 +1437,7 @@
    "params": {
     "text": "HOME ASSISTANT",
     "at": [
-     -47,
+     47,
      -74
     ],
     "height": 4.5,
@@ -1411,7 +1460,7 @@
      "Lid"
     ],
     "face": [
-     -47,
+     47,
      -82,
      47
     ]
@@ -1433,7 +1482,7 @@
    "params": {
     "body": "Lid",
     "point": [
-     -47,
+     47,
      -82,
      47
     ]
