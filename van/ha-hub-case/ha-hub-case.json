@@ -1,0 +1,1478 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "W",
+    "expression": "160 mm",
+    "comment": "outside X: clr 2 + Pi 56 + gap 12 + router 83 + clr 2, + 2 walls"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "D",
+    "expression": "180 mm",
+    "comment": "outside Y: front clr 10 + router 120 + cable bay 45, + 2 walls"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "H",
+    "expression": "44 mm",
+    "comment": "base height incl. floor: floor 3 + rails 4 + router 34 + headroom 3 (foam pad)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "3 mm",
+    "comment": "walls and floor (the shell makes both the same)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "corner_r",
+    "expression": "6 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "BaseOutline"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      0,
+      0
+     ],
+     "corner": [
+      80,
+      90
+     ]
+    },
+    "dimensions": {
+     "width": "W",
+     "height": "D"
+    }
+   }
+  },
+  {
+   "command": "sketch.constraint.coincident",
+   "params": {
+    "a": "p5",
+    "b": "origin"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "H",
+    "name": "BaseBlock",
+    "body_name": "Base"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      80,
+      90,
+      22
+     ],
+     [
+      -80,
+      90,
+      22
+     ],
+     [
+      -80,
+      -90,
+      22
+     ],
+     [
+      80,
+      -90,
+      22
+     ]
+    ],
+    "radius": "corner_r",
+    "name": "BaseCorners"
+   }
+  },
+  {
+   "command": "solid.shell",
+   "params": {
+    "faces": [
+     [
+      0,
+      0,
+      44
+     ]
+    ],
+    "thickness": "wall",
+    "name": "BaseShell"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bay",
+    "expression": "44.5 mm",
+    "comment": "cable bay behind the Pi and router port ends"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "side_clr",
+    "expression": "1.5 mm",
+    "comment": "Pi/router edge to inside wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pi_l",
+    "expression": "85 mm",
+    "comment": "Pi 5 board length (along Y); USB/Ethernet end faces the bay"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pi_w",
+    "expression": "56 mm",
+    "comment": "Pi 5 board width (along X)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "router_l",
+    "expression": "120 mm",
+    "comment": "GL-MT3000 length, Y (UNVERIFIED: datasheet; measure)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "router_w",
+    "expression": "83 mm",
+    "comment": "GL-MT3000 width, X (UNVERIFIED)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "router_h",
+    "expression": "34 mm",
+    "comment": "GL-MT3000 height (UNVERIFIED)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_h",
+    "expression": "4 mm",
+    "comment": "router rails: air channel under the router"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "standoff_h",
+    "expression": "5 mm",
+    "comment": "Pi board underside clearance"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_d",
+    "expression": "4.0 mm",
+    "comment": "M3 heat-set insert hole (check the insert datasheet)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_depth",
+    "expression": "6 mm",
+    "comment": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pi_x0",
+    "expression": "-W/2 + wall + side_clr",
+    "comment": "Pi board edge (USB-C side) X"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pi_y0",
+    "expression": "D/2 - wall - bay - pi_l",
+    "comment": "Pi board front end Y"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rcx",
+    "expression": "W/2 - wall - side_clr - router_w/2",
+    "comment": "router centre X"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rcy",
+    "expression": "D/2 - wall - bay - router_l/2",
+    "comment": "router centre Y"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 9,
+    "height": "H - wall",
+    "base": [
+     "(W/2 - wall - 4)",
+     "(D/2 - wall - 4)",
+     "wall"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "LidBossRB"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(W/2 - wall - 4)",
+     "(D/2 - wall - 4)",
+     "H"
+    ],
+    "diameter": "insert_d",
+    "depth": "insert_depth",
+    "name": "LidBossRBInsert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 9,
+    "height": "H - wall",
+    "base": [
+     "(W/2 - wall - 4)",
+     "-(D/2 - wall - 4)",
+     "wall"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "LidBossRF"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(W/2 - wall - 4)",
+     "-(D/2 - wall - 4)",
+     "H"
+    ],
+    "diameter": "insert_d",
+    "depth": "insert_depth",
+    "name": "LidBossRFInsert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 9,
+    "height": "H - wall",
+    "base": [
+     "-(W/2 - wall - 4)",
+     "(D/2 - wall - 4)",
+     "wall"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "LidBossLB"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-(W/2 - wall - 4)",
+     "(D/2 - wall - 4)",
+     "H"
+    ],
+    "diameter": "insert_d",
+    "depth": "insert_depth",
+    "name": "LidBossLBInsert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 9,
+    "height": "H - wall",
+    "base": [
+     "-(W/2 - wall - 4)",
+     "-(D/2 - wall - 4)",
+     "wall"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "LidBossLF"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-(W/2 - wall - 4)",
+     "-(D/2 - wall - 4)",
+     "H"
+    ],
+    "diameter": "insert_d",
+    "depth": "insert_depth",
+    "name": "LidBossLFInsert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7,
+    "height": "standoff_h",
+    "base": [
+     "pi_x0 + 3.5",
+     "pi_y0 + 3.5",
+     "wall"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "PiStandoff"
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "PiStandoff"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": 2,
+    "spacing1": "49 mm",
+    "dir2": [
+     0,
+     1,
+     0
+    ],
+    "count2": 2,
+    "spacing2": "58 mm",
+    "name": "PiStandoffs"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "pi_x0 + 3.5",
+     "pi_y0 + 3.5",
+     "0"
+    ],
+    "diameter": 2.9,
+    "type": "counterbore",
+    "cb_diameter": 5.5,
+    "cb_depth": 2.0,
+    "depth": "wall + standoff_h",
+    "name": "PiScrew"
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "PiScrew"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": 2,
+    "spacing1": "49 mm",
+    "dir2": [
+     0,
+     1,
+     0
+    ],
+    "count2": 2,
+    "spacing2": "58 mm",
+    "name": "PiScrews"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8,
+    "width": "router_l - 20",
+    "height": "rail_h",
+    "center": [
+     "rcx - 28",
+     "rcy",
+     "wall + rail_h/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "RouterRailL"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8,
+    "width": "router_l - 20",
+    "height": "rail_h",
+    "center": [
+     "rcx + 28",
+     "rcy",
+     "wall + rail_h/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "RouterRailR"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 6,
+    "height": 14,
+    "center": [
+     "rcx - router_w/2 - 3.5",
+     "rcy - 40",
+     "wall + 7"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "RouterTabL1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 6,
+    "height": 14,
+    "center": [
+     "rcx - router_w/2 - 3.5",
+     "rcy + 40",
+     "wall + 7"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "RouterTabL2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 6,
+    "height": 14,
+    "center": [
+     "rcx - 25",
+     "rcy - router_l/2 - 3.5",
+     "wall + 7"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "RouterStopF1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 6,
+    "height": 14,
+    "center": [
+     "rcx + 25",
+     "rcy - router_l/2 - 3.5",
+     "wall + 7"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "RouterStopF2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 6,
+    "height": "rail_h + 5",
+    "center": [
+     "rcx - 38",
+     "rcy + router_l/2 + 3.5",
+     "wall + (rail_h + 5)/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "RouterStopB1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 6,
+    "height": "rail_h + 5",
+    "center": [
+     "rcx + 38",
+     "rcy + router_l/2 + 3.5",
+     "wall + (rail_h + 5)/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "RouterStopB2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 3,
+    "height": 3,
+    "center": [
+     -20,
+     "D/2 - wall - 15 - 4.5",
+     "wall + 1.5"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "TiePostA1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 3,
+    "height": 3,
+    "center": [
+     -20,
+     "D/2 - wall - 15 + 4.5",
+     "wall + 1.5"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "TiePostB1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 12,
+    "height": 2.5,
+    "center": [
+     -20,
+     "D/2 - wall - 15",
+     "wall + 3 + 1.25"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "TieBridge1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 3,
+    "height": 3,
+    "center": [
+     20,
+     "D/2 - wall - 15 - 4.5",
+     "wall + 1.5"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "TiePostA2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 3,
+    "height": 3,
+    "center": [
+     20,
+     "D/2 - wall - 15 + 4.5",
+     "wall + 1.5"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "TiePostB2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6,
+    "width": 12,
+    "height": 2.5,
+    "center": [
+     20,
+     "D/2 - wall - 15",
+     "wall + 3 + 1.25"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "TieBridge2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-W/2",
+    "name": "PiPorts"
+   }
+  },
+  {
+   "command": "sketch.slot.overall",
+   "params": {
+    "p0": [
+     -37.8,
+     11.2
+    ],
+    "p1": [
+     -24.8,
+     11.2
+    ],
+    "width": 8
+   }
+  },
+  {
+   "command": "sketch.slot.overall",
+   "params": {
+    "p0": [
+     -22.7,
+     11.2
+    ],
+    "p1": [
+     -10.7,
+     11.2
+    ],
+    "width": 7.5
+   }
+  },
+  {
+   "command": "sketch.slot.overall",
+   "params": {
+    "p0": [
+     -9.3,
+     11.2
+    ],
+    "p1": [
+     2.7,
+     11.2
+    ],
+    "width": 7.5
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "wall + 1",
+    "operation": "cut",
+    "targets": [
+     "Base"
+    ],
+    "name": "PiPortCut"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "notch_w",
+    "expression": "80 mm",
+    "comment": "cable exit notch width (back wall)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "notch_d",
+    "expression": "16 mm",
+    "comment": "cable exit notch depth from the top of the wall"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "D/2",
+    "name": "CableNotch"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      0,
+      -36
+     ],
+     "corner": [
+      40,
+      -28
+     ]
+    },
+    "dimensions": {
+     "width": "notch_w",
+     "height": "notch_d + 2"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p5"
+    ],
+    "type": "horizontal",
+    "value": "0"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p5"
+    ],
+    "type": "vertical",
+    "value": "H - notch_d/2 + 1"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "wall + 1",
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Base"
+    ],
+    "name": "CableNotchCut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "-D/2",
+    "name": "FrontVent"
+   }
+  },
+  {
+   "command": "sketch.slot.overall",
+   "params": {
+    "p0": [
+     -63,
+     -5
+    ],
+    "p1": [
+     -63,
+     -30
+    ],
+    "width": 3
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "wall + 1",
+    "operation": "cut",
+    "targets": [
+     "Base"
+    ],
+    "name": "FrontVentCut"
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "FrontVentCut"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": 19,
+    "spacing1": "7 mm",
+    "name": "FrontVents"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ear_t",
+    "expression": "5 mm",
+    "comment": "mounting ear thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ear_hole",
+    "expression": "5 mm",
+    "comment": "ear screw hole: #10 pan head / M4 (+0.5 for print)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 16,
+    "width": 40,
+    "height": "ear_t",
+    "center": [
+     "(W/2 + 7.5)",
+     "(D/2 - 35)",
+     "ear_t/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "EarRB"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 16,
+    "width": 40,
+    "height": "ear_t",
+    "center": [
+     "(W/2 + 7.5)",
+     "-(D/2 - 35)",
+     "ear_t/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "EarRF"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 16,
+    "width": 40,
+    "height": "ear_t",
+    "center": [
+     "-(W/2 + 7.5)",
+     "(D/2 - 35)",
+     "ear_t/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "EarLB"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 16,
+    "width": 40,
+    "height": "ear_t",
+    "center": [
+     "-(W/2 + 7.5)",
+     "-(D/2 - 35)",
+     "ear_t/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "EarLF"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      95.5,
+      75,
+      2.5
+     ],
+     [
+      95.5,
+      35,
+      2.5
+     ],
+     [
+      95.5,
+      -35,
+      2.5
+     ],
+     [
+      95.5,
+      -75,
+      2.5
+     ],
+     [
+      -95.5,
+      75,
+      2.5
+     ],
+     [
+      -95.5,
+      35,
+      2.5
+     ],
+     [
+      -95.5,
+      -35,
+      2.5
+     ],
+     [
+      -95.5,
+      -75,
+      2.5
+     ]
+    ],
+    "radius": 5,
+    "name": "EarCorners"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(W/2 + 8)",
+     "(D/2 - 35)",
+     "ear_t"
+    ],
+    "diameter": "ear_hole",
+    "depth": "ear_t",
+    "name": "EarHoleRB"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(W/2 + 8)",
+     "-(D/2 - 35)",
+     "ear_t"
+    ],
+    "diameter": "ear_hole",
+    "depth": "ear_t",
+    "name": "EarHoleRF"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-(W/2 + 8)",
+     "(D/2 - 35)",
+     "ear_t"
+    ],
+    "diameter": "ear_hole",
+    "depth": "ear_t",
+    "name": "EarHoleLB"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-(W/2 + 8)",
+     "-(D/2 - 35)",
+     "ear_t"
+    ],
+    "diameter": "ear_hole",
+    "depth": "ear_t",
+    "name": "EarHoleLF"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_t",
+    "expression": "3 mm",
+    "comment": "lid thickness"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "H",
+    "name": "LidOutline"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      0,
+      0
+     ],
+     "corner": [
+      80,
+      90
+     ]
+    },
+    "dimensions": {
+     "width": "W",
+     "height": "D"
+    }
+   }
+  },
+  {
+   "command": "sketch.constraint.coincident",
+   "params": {
+    "a": "p5",
+    "b": "origin"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "lid_t",
+    "operation": "new",
+    "body_name": "Lid",
+    "name": "LidPlate"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      80,
+      90,
+      45.5
+     ],
+     [
+      -80,
+      90,
+      45.5
+     ],
+     [
+      -80,
+      -90,
+      45.5
+     ],
+     [
+      80,
+      -90,
+      45.5
+     ]
+    ],
+    "radius": "corner_r",
+    "body": "Lid",
+    "name": "LidCorners"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      80,
+      0,
+      47
+     ]
+    ],
+    "distance": 0.8,
+    "body": "Lid",
+    "name": "LidTopChamfer"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(W/2 - wall - 4)",
+     "(D/2 - wall - 4)",
+     "H + lid_t"
+    ],
+    "diameter": 3.4,
+    "depth": "lid_t",
+    "targets": [
+     "Lid"
+    ],
+    "name": "LidScrewRB"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(W/2 - wall - 4)",
+     "-(D/2 - wall - 4)",
+     "H + lid_t"
+    ],
+    "diameter": 3.4,
+    "depth": "lid_t",
+    "targets": [
+     "Lid"
+    ],
+    "name": "LidScrewRF"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-(W/2 - wall - 4)",
+     "(D/2 - wall - 4)",
+     "H + lid_t"
+    ],
+    "diameter": 3.4,
+    "depth": "lid_t",
+    "targets": [
+     "Lid"
+    ],
+    "name": "LidScrewLB"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-(W/2 - wall - 4)",
+     "-(D/2 - wall - 4)",
+     "H + lid_t"
+    ],
+    "diameter": 3.4,
+    "depth": "lid_t",
+    "targets": [
+     "Lid"
+    ],
+    "name": "LidScrewLF"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "H + lid_t",
+    "name": "PiVent"
+   }
+  },
+  {
+   "command": "sketch.slot.overall",
+   "params": {
+    "p0": [
+     -68,
+     -36
+    ],
+    "p1": [
+     -27,
+     -36
+    ],
+    "width": 3
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "lid_t + 1",
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Lid"
+    ],
+    "name": "PiVentCut"
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "PiVentCut"
+    ],
+    "dir1": [
+     0,
+     1,
+     0
+    ],
+    "count1": 13,
+    "spacing1": "6 mm",
+    "name": "PiVents"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "H + lid_t",
+    "name": "RouterVent"
+   }
+  },
+  {
+   "command": "sketch.slot.overall",
+   "params": {
+    "p0": [
+     0,
+     -70
+    ],
+    "p1": [
+     68,
+     -70
+    ],
+    "width": 3
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "lid_t + 1",
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Lid"
+    ],
+    "name": "RouterVentCut"
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "RouterVentCut"
+    ],
+    "dir1": [
+     0,
+     1,
+     0
+    ],
+    "count1": 18,
+    "spacing1": "6 mm",
+    "name": "RouterVents"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "H + lid_t",
+    "name": "LidLabel"
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "BIG AIR",
+    "at": [
+     -47,
+     -61
+    ],
+    "height": 9,
+    "font": "Arial",
+    "bold": true,
+    "align": "center"
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "HOME ASSISTANT",
+    "at": [
+     -47,
+     -74
+    ],
+    "height": 4.5,
+    "font": "Arial",
+    "bold": true,
+    "align": "center"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.emboss",
+   "params": {
+    "sketch": "LidLabel",
+    "depth": 0.6,
+    "mode": "deboss",
+    "targets": [
+     "Lid"
+    ],
+    "face": [
+     -47,
+     -82,
+     47
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Base",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Lid",
+    "point": [
+     -47,
+     -82,
+     47
+    ]
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Base"
+    ],
+    "color": "#3b4148"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Lid"
+    ],
+    "color": "#2f8fd8"
+   }
+  },
+  {
+   "command": "material.create",
+   "params": {
+    "name": "ASA",
+    "density_g_cm3": 1.07
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "Base",
+     "Lid"
+    ],
+    "material": "ASA"
+   }
+  }
+ ]
+}

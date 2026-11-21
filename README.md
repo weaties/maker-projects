@@ -11,5 +11,6 @@ DW's own parts: boat, shop and maker space, electronics, home, and the van. Buil
 | HM-001 | [GEB trip-let](home/geb-triplet/) | home | designed, sliced |
 | VN-001 | [Sprinter phone sun hood](van/sprinter-phone-hood/) | van | idea: measuring |
 | VN-002 | [Kennel cabinet with sliding desk top](van/kennel-cabinet/) | van | v1 rebuilt from Onshape; v2 in progress |
+| VN-003 | [Big Air Home Assistant hub case](van/ha-hub-case/) | van | designed, not printed |
 
 IDs: `BT-` boat · `SH-` shop / maker space · `EL-` electronics · `HM-` home · `VN-` van.

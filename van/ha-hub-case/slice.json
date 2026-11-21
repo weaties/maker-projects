@@ -1,0 +1,5 @@
+{
+  "material": "ASA",
+  "plates": ["print/ha-hub-case-base.3mf", "print/ha-hub-case-lid.3mf"],
+  "settings": {"wall_loops": "4", "sparse_infill_density": "25%"}
+}

@@ -1,0 +1,9 @@
+{"commands":[
+ {"command":"file.export_3mf","params":{"path":"print/ha-hub-case-base.3mf","bodies":["Base"],"quality":"fine"}},
+ {"command":"file.export_stl","params":{"path":"print/ha-hub-case-base.stl","bodies":["Base"],"quality":"fine"}},
+ {"command":"solid.move","params":{"bodies":["Lid"],"axis":[1,0,0],"angle":"180 deg"}},
+ {"command":"solid.move","params":{"bodies":["Lid"],"translate":[0,0,47]}},
+ {"command":"file.export_3mf","params":{"path":"print/ha-hub-case-lid.3mf","bodies":["Lid"],"quality":"fine"}},
+ {"command":"file.export_stl","params":{"path":"print/ha-hub-case-lid.stl","bodies":["Lid"],"quality":"fine"}},
+ {"command":"inspect.measure","params":{"bodies":["Lid"]}}
+]}
