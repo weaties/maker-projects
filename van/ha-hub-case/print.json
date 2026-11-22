@@ -70,12 +70,12 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 65.5,
-    "width": 103,
+    "length": "W/2 + 60.5 - pi_xe",
+    "width": 101.5,
     "height": 19,
     "center": [
-     47.75,
-     -3.5,
+     "(pi_xe - 60 + W/2 + 0.5)/2",
+     "pi_y0 + 50.25",
      8.5
     ],
     "operation": "intersect",
@@ -91,8 +91,8 @@
     "diameter": 9,
     "height": 10,
     "base": [
-     40,
-     -50,
+     "pi_xe - 28",
+     "pi_y0 + 96",
      3
     ],
     "operation": "join",
@@ -106,8 +106,8 @@
    "command": "solid.hole",
    "params": {
     "position": [
-     40,
-     -50,
+     "pi_xe - 28",
+     "pi_y0 + 96",
      13
     ],
     "diameter": "insert_d",

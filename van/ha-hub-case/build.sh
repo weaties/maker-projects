@@ -46,7 +46,7 @@ sys.exit(1 if r["count"] or r.get("unchecked") else 0)
 PY
   for v in iso top; do "$SC" snapshot out/fit.sc --out "out/fit-$v.png" --view $v --width 1200 --height 900 --no-grid --no-axes \
     --body Lid:opacity=0.15 --body Base:opacity=0.55 >/dev/null; done
-  "$SC" snapshot out/fit.sc --out out/fit-ports.png --camera '{"target":[80,-18,11],"yaw":-1.25,"pitch":0.2,"distance":95}' \
+  "$SC" snapshot out/fit.sc --out out/fit-ports.png --camera '{"target":[98,-35,11],"yaw":-1.25,"pitch":0.2,"distance":95}' \
     --width 1200 --height 800 --no-grid --no-axes --body Lid:opacity=0.15 >/dev/null
 fi
 echo done
