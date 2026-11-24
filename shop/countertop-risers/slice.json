@@ -1,0 +1,3 @@
+{"material": "PLA",
+ "plates": ["print/riser-front-left.3mf", "print/riser-front-right.3mf", "print/riser-back-left.3mf", "print/riser-back-right.3mf"],
+ "settings": {"wall_loops": "3", "sparse_infill_density": "15%", "enable_support": "1", "support_type": "tree(auto)", "support_on_build_plate_only": "1"}}
