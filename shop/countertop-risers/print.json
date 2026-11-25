@@ -1,11 +1,80 @@
-{"commands":[
- {"command":"solid.move","params":{"bodies":["Riser FL","Riser BL"],"axis":[0,1,0],"angle":"-90 deg","origin":[0,0,0]}},
- {"command":"solid.move","params":{"bodies":["Riser FR","Riser BR"],"axis":[0,1,0],"angle":"90 deg","origin":[0,0,0]}},
- {"command":"solid.move","params":{"bodies":["Riser FL","Riser BL"],"translate":["cab_h + raise/2","0","-xL"]}},
- {"command":"solid.move","params":{"bodies":["Riser FR","Riser BR"],"translate":["-(cab_h + raise/2)","0","cab_w/2 + t"]}},
- {"command":"file.export_3mf","params":{"path":"print/riser-front-left.3mf","bodies":["Riser FL"],"quality":"fine"}},
- {"command":"file.export_3mf","params":{"path":"print/riser-front-right.3mf","bodies":["Riser FR"],"quality":"fine"}},
- {"command":"file.export_3mf","params":{"path":"print/riser-back-left.3mf","bodies":["Riser BL"],"quality":"fine"}},
- {"command":"file.export_3mf","params":{"path":"print/riser-back-right.3mf","bodies":["Riser BR"],"quality":"fine"}},
- {"command":"inspect.measure","params":{"bodies":["Riser FL","Riser FR","Riser BL","Riser BR"]}}
-]}
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Riser FL"
+    ],
+    "translate": [
+     "1*(cab_w/2 - inset - 50)",
+     "1*(cab_d/2 - inset - 50)",
+     "-cab_h"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Riser FR"
+    ],
+    "translate": [
+     "-1*(cab_w/2 - inset - 50)",
+     "1*(cab_d/2 - inset - 50)",
+     "-cab_h"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Riser BL"
+    ],
+    "translate": [
+     "1*(cab_w/2 - inset - 50)",
+     "-1*(cab_d/2 - inset - 50)",
+     "-cab_h"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Riser BR"
+    ],
+    "translate": [
+     "-1*(cab_w/2 - inset - 50)",
+     "-1*(cab_d/2 - inset - 50)",
+     "-cab_h"
+    ]
+   }
+  },
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "print/risers-x4.3mf",
+    "bodies": [
+     "Riser FL",
+     "Riser FR",
+     "Riser BL",
+     "Riser BR"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "inspect.measure",
+   "params": {
+    "bodies": [
+     "Riser FL",
+     "Riser FR",
+     "Riser BL",
+     "Riser BR"
+    ]
+   }
+  }
+ ]
+}

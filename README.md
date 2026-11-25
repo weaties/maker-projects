@@ -9,7 +9,7 @@ DW's own parts: boat, shop and maker space, electronics, home, and the van. Buil
 | BT-001 | [J105 sail rack (Alex & Victoria's garage)](boat/sail-rack/) | boat | concept, waiting on measurements |
 | EL-001 | [Raspberry Pi 5 case](electronics/pi5-case/) | electronics | designed, not printed |
 | HM-001 | [GEB trip-let](home/geb-triplet/) | home | designed, sliced |
-| SH-001 | [Countertop risers (36" test height)](shop/countertop-risers/) | shop | designed, unverified dims |
+| SH-001 | [Countertop risers (36" test height)](shop/countertop-risers/) | shop | v3 cylinders, height unverified |
 | VN-001 | [Sprinter phone sun hood](van/sprinter-phone-hood/) | van | idea: measuring |
 | VN-002 | [Kennel cabinet with sliding desk top](van/kennel-cabinet/) | van | v1 rebuilt from Onshape; v2 in progress |
 | VN-003 | [Big Air Home Assistant hub case](van/ha-hub-case/) | van | v3 fit-checked, fit test ready |

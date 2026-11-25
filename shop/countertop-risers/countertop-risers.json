@@ -29,7 +29,7 @@
    "params": {
     "name": "cab_h",
     "expression": "29.6 in",
-    "comment": "floor to cabinet top edge (UNVERIFIED, from photo)"
+    "comment": "floor to cabinet top (UNVERIFIED, from photo) - MEASURE: sets riser height"
    }
   },
   {
@@ -45,7 +45,7 @@
    "params": {
     "name": "top_d",
     "expression": "23 in",
-    "comment": "countertop depth, wall to front edge (UNVERIFIED, from photo)"
+    "comment": "countertop depth (UNVERIFIED, from photo)"
    }
   },
   {
@@ -53,7 +53,7 @@
    "params": {
     "name": "top_t",
     "expression": "0.625 in",
-    "comment": "countertop panel thickness, without battens (UNVERIFIED)"
+    "comment": "countertop panel thickness without battens (UNVERIFIED) - MEASURE: sets riser height"
    }
   },
   {
@@ -61,7 +61,7 @@
    "params": {
     "name": "batten_w",
     "expression": "0.75 in",
-    "comment": "width of the battens framing the countertop underside (UNVERIFIED)"
+    "comment": "batten width under the countertop (reference body only)"
    }
   },
   {
@@ -69,7 +69,7 @@
    "params": {
     "name": "batten_d",
     "expression": "0.75 in",
-    "comment": "how far the battens hang below the panel (photo reads 5/8-13/16)"
+    "comment": "batten depth below the panel (reference body only)"
    }
   },
   {
@@ -77,159 +77,55 @@
    "params": {
     "name": "top_back",
     "expression": "0.75 in",
-    "comment": "countertop back edge behind the cabinet back face (= wall gap if the top touches the wall)"
+    "comment": "countertop back edge behind the cabinet back face"
    }
   },
   {
    "command": "parameters.add",
    "params": {
-    "name": "raise",
-    "expression": "target_h - cab_h - batten_d - top_t",
-    "comment": "riser height: cabinet top to batten bottoms"
+    "name": "rise",
+    "expression": "target_h - cab_h - top_t",
+    "comment": "riser height: cabinet top to panel underside (risers stand inside the batten frame)"
    }
   },
   {
    "command": "parameters.add",
    "params": {
-    "name": "t",
-    "expression": "4 mm",
-    "comment": "skirt wall that hooks over the cabinet's top edges (must fit the gap to the next cabinet)"
+    "name": "col_d",
+    "expression": "40 mm",
+    "comment": "column diameter"
    }
   },
   {
    "command": "parameters.add",
    "params": {
-    "name": "skirt_d",
-    "expression": "10 mm",
-    "comment": "how far the skirt hangs down the cabinet face (stay above the drawer fronts)"
+    "name": "base_d",
+    "expression": "80 mm",
+    "comment": "foot diameter"
    }
   },
   {
    "command": "parameters.add",
    "params": {
-    "name": "leg",
-    "expression": "50 mm",
-    "comment": "riser leg length along each cabinet edge, from the corner"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "side_in",
-    "expression": "26 mm",
-    "comment": "side leg width, inward from the cabinet side face"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "end_in",
-    "expression": "18 mm",
-    "comment": "front/back leg width, inward from the cabinet front/back face"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "key_h",
-    "expression": "12 mm",
-    "comment": "locating key height (less than batten_d)"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "key_w",
-    "expression": "6 mm",
-    "comment": "locating key wall thickness"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "key_l",
-    "expression": "30 mm",
-    "comment": "locating key leg length"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "key_c",
-    "expression": "1.5 mm",
-    "comment": "clearance between key and batten inner face"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "lip_w",
+    "name": "base_t",
     "expression": "5 mm",
-    "comment": "left risers: lip outside the countertop's left edge (holds the top side to side)"
+    "comment": "foot thickness"
    }
   },
   {
    "command": "parameters.add",
    "params": {
-    "name": "xo",
-    "expression": "-cab_w/2 - t",
-    "comment": "derived: outer x face of the left risers"
+    "name": "flare_r",
+    "expression": "10 mm",
+    "comment": "fillet between foot and column"
    }
   },
   {
    "command": "parameters.add",
    "params": {
-    "name": "xL",
-    "expression": "min(-cab_w/2 - t, -top_w/2 - key_c - lip_w)",
-    "comment": "derived: outer x face of the left risers (out to the lip)"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "xi",
-    "expression": "-top_w/2 + batten_w",
-    "comment": "derived: left batten inner face (top centred side to side)"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "yf_in",
-    "expression": "cab_d/2 + top_back - top_d + batten_w",
-    "comment": "derived: front batten inner face"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "yb_in",
-    "expression": "cab_d/2 + top_back - batten_w",
-    "comment": "derived: back batten inner face"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "yF",
-    "expression": "min(yf_in + key_c, -cab_d/2 - t)",
-    "comment": "derived: front face of the front risers"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "yB",
-    "expression": "max(yb_in - key_c, cab_d/2 + t)",
-    "comment": "derived: back face of the back risers"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "z1",
-    "expression": "cab_h + raise",
-    "comment": "derived: riser top = batten bottoms"
+    "name": "inset",
+    "expression": "60 mm",
+    "comment": "riser centre in from the cabinet's side and front/back edges"
    }
   },
   {
@@ -249,427 +145,251 @@
    }
   },
   {
-   "command": "solid.box",
+   "command": "solid.cylinder",
    "params": {
-    "corner": [
-     "xL",
-     "yF",
+    "diameter": "base_d",
+    "height": "base_t",
+    "base": [
+     "-(cab_w/2 - inset)",
+     "-(cab_d/2 - inset)",
      "cab_h"
     ],
-    "length": "side_in + -cab_w/2 - xL",
-    "width": "-cab_d/2 + leg - yF",
-    "height": "raise",
     "operation": "new",
-    "name": "FL side leg",
+    "name": "FL foot",
     "body_name": "Riser FL"
    }
   },
   {
-   "command": "solid.box",
+   "command": "solid.cylinder",
    "params": {
-    "corner": [
-     "xL",
-     "yF",
+    "diameter": "col_d",
+    "height": "rise - base_t",
+    "base": [
+     "-(cab_w/2 - inset)",
+     "-(cab_d/2 - inset)",
+     "cab_h + base_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Riser FL"
+    ],
+    "name": "FL column"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -313.7,
+      -194.0,
+      756.84
+     ]
+    ],
+    "radius": "flare_r",
+    "body": "Riser FL",
+    "name": "FL flare"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      -313.7,
+      -194.0,
+      898.525
+     ]
+    ],
+    "distance": "1 mm",
+    "body": "Riser FL",
+    "name": "FL top chamfer"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "base_d",
+    "height": "base_t",
+    "base": [
+     "(cab_w/2 - inset)",
+     "-(cab_d/2 - inset)",
      "cab_h"
     ],
-    "length": "leg + -cab_w/2 - xL",
-    "width": "-cab_d/2 + end_in - yF",
-    "height": "raise",
-    "operation": "join",
-    "name": "FL front leg",
-    "targets": [
-     "Riser FL"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "xL",
-     "-cab_d/2 - t",
-     "cab_h - skirt_d"
-    ],
-    "length": "leg + -cab_w/2 - xL",
-    "width": "t",
-    "height": "skirt_d",
-    "operation": "join",
-    "name": "FL front skirt",
-    "targets": [
-     "Riser FL"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "xL",
-     "-cab_d/2 - t",
-     "cab_h - skirt_d"
-    ],
-    "length": "-cab_w/2 - xL",
-    "width": "leg + t",
-    "height": "skirt_d",
-    "operation": "join",
-    "name": "FL side skirt",
-    "targets": [
-     "Riser FL"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "xi + key_c",
-     "yf_in + key_c",
-     "z1"
-    ],
-    "length": "key_w",
-    "width": "key_l",
-    "height": "key_h",
-    "operation": "join",
-    "name": "FL key side",
-    "targets": [
-     "Riser FL"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "xi + key_c",
-     "yf_in + key_c",
-     "z1"
-    ],
-    "length": "key_l",
-    "width": "key_w",
-    "height": "key_h",
-    "operation": "join",
-    "name": "FL key front",
-    "targets": [
-     "Riser FL"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "xL",
-     "yF",
-     "z1"
-    ],
-    "length": "lip_w",
-    "width": "-cab_d/2 + leg - yF",
-    "height": "key_h",
-    "operation": "join",
-    "name": "FL lip",
-    "targets": [
-     "Riser FL"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "xL",
-     "cab_d/2 - leg",
-     "cab_h"
-    ],
-    "length": "side_in + -cab_w/2 - xL",
-    "width": "yB - cab_d/2 + leg",
-    "height": "raise",
     "operation": "new",
-    "name": "BL side leg",
-    "body_name": "Riser BL"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "xL",
-     "cab_d/2 - end_in",
-     "cab_h"
-    ],
-    "length": "leg + -cab_w/2 - xL",
-    "width": "yB - cab_d/2 + end_in",
-    "height": "raise",
-    "operation": "join",
-    "name": "BL back leg",
-    "targets": [
-     "Riser BL"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "xL",
-     "cab_d/2",
-     "cab_h - skirt_d"
-    ],
-    "length": "leg + -cab_w/2 - xL",
-    "width": "t",
-    "height": "skirt_d",
-    "operation": "join",
-    "name": "BL back skirt",
-    "targets": [
-     "Riser BL"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "xL",
-     "cab_d/2 - leg",
-     "cab_h - skirt_d"
-    ],
-    "length": "-cab_w/2 - xL",
-    "width": "leg + t",
-    "height": "skirt_d",
-    "operation": "join",
-    "name": "BL side skirt",
-    "targets": [
-     "Riser BL"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "xi + key_c",
-     "yb_in - key_c - key_l",
-     "z1"
-    ],
-    "length": "key_w",
-    "width": "key_l",
-    "height": "key_h",
-    "operation": "join",
-    "name": "BL key side",
-    "targets": [
-     "Riser BL"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "xi + key_c",
-     "yb_in - key_c - key_w",
-     "z1"
-    ],
-    "length": "key_l",
-    "width": "key_w",
-    "height": "key_h",
-    "operation": "join",
-    "name": "BL key back",
-    "targets": [
-     "Riser BL"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "xL",
-     "cab_d/2 - leg",
-     "z1"
-    ],
-    "length": "lip_w",
-    "width": "yB - cab_d/2 + leg",
-    "height": "key_h",
-    "operation": "join",
-    "name": "BL lip",
-    "targets": [
-     "Riser BL"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "cab_w/2 - side_in",
-     "yF",
-     "cab_h"
-    ],
-    "length": "side_in + t",
-    "width": "-cab_d/2 + leg - yF",
-    "height": "raise",
-    "operation": "new",
-    "name": "FR side leg",
+    "name": "FR foot",
     "body_name": "Riser FR"
    }
   },
   {
-   "command": "solid.box",
+   "command": "solid.cylinder",
    "params": {
-    "corner": [
-     "cab_w/2 - leg",
-     "yF",
+    "diameter": "col_d",
+    "height": "rise - base_t",
+    "base": [
+     "(cab_w/2 - inset)",
+     "-(cab_d/2 - inset)",
+     "cab_h + base_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Riser FR"
+    ],
+    "name": "FR column"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      353.7,
+      -194.0,
+      756.84
+     ]
+    ],
+    "radius": "flare_r",
+    "body": "Riser FR",
+    "name": "FR flare"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      353.7,
+      -194.0,
+      898.525
+     ]
+    ],
+    "distance": "1 mm",
+    "body": "Riser FR",
+    "name": "FR top chamfer"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "base_d",
+    "height": "base_t",
+    "base": [
+     "-(cab_w/2 - inset)",
+     "(cab_d/2 - inset)",
      "cab_h"
     ],
-    "length": "leg + t",
-    "width": "-cab_d/2 + end_in - yF",
-    "height": "raise",
-    "operation": "join",
-    "name": "FR front leg",
-    "targets": [
-     "Riser FR"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "cab_w/2 - leg",
-     "-cab_d/2 - t",
-     "cab_h - skirt_d"
-    ],
-    "length": "leg + t",
-    "width": "t",
-    "height": "skirt_d",
-    "operation": "join",
-    "name": "FR front skirt",
-    "targets": [
-     "Riser FR"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "cab_w/2",
-     "-cab_d/2 - t",
-     "cab_h - skirt_d"
-    ],
-    "length": "t",
-    "width": "leg + t",
-    "height": "skirt_d",
-    "operation": "join",
-    "name": "FR side skirt",
-    "targets": [
-     "Riser FR"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "cab_w/2 - side_in",
-     "yf_in + key_c",
-     "z1"
-    ],
-    "length": "side_in + t",
-    "width": "-cab_d/2 + leg - yf_in - key_c",
-    "height": "batten_d",
-    "operation": "join",
-    "name": "FR pad",
-    "targets": [
-     "Riser FR"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "cab_w/2 - side_in",
-     "cab_d/2 - leg",
-     "cab_h"
-    ],
-    "length": "side_in + t",
-    "width": "yB - cab_d/2 + leg",
-    "height": "raise",
     "operation": "new",
-    "name": "BR side leg",
+    "name": "BL foot",
+    "body_name": "Riser BL"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "col_d",
+    "height": "rise - base_t",
+    "base": [
+     "-(cab_w/2 - inset)",
+     "(cab_d/2 - inset)",
+     "cab_h + base_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Riser BL"
+    ],
+    "name": "BL column"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -313.7,
+      194.0,
+      756.84
+     ]
+    ],
+    "radius": "flare_r",
+    "body": "Riser BL",
+    "name": "BL flare"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      -313.7,
+      194.0,
+      898.525
+     ]
+    ],
+    "distance": "1 mm",
+    "body": "Riser BL",
+    "name": "BL top chamfer"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "base_d",
+    "height": "base_t",
+    "base": [
+     "(cab_w/2 - inset)",
+     "(cab_d/2 - inset)",
+     "cab_h"
+    ],
+    "operation": "new",
+    "name": "BR foot",
     "body_name": "Riser BR"
    }
   },
   {
-   "command": "solid.box",
+   "command": "solid.cylinder",
    "params": {
-    "corner": [
-     "cab_w/2 - leg",
-     "cab_d/2 - end_in",
-     "cab_h"
+    "diameter": "col_d",
+    "height": "rise - base_t",
+    "base": [
+     "(cab_w/2 - inset)",
+     "(cab_d/2 - inset)",
+     "cab_h + base_t"
     ],
-    "length": "leg + t",
-    "width": "yB - cab_d/2 + end_in",
-    "height": "raise",
     "operation": "join",
-    "name": "BR back leg",
     "targets": [
      "Riser BR"
-    ]
+    ],
+    "name": "BR column"
    }
   },
   {
-   "command": "solid.box",
+   "command": "solid.fillet",
    "params": {
-    "corner": [
-     "cab_w/2 - leg",
-     "cab_d/2",
-     "cab_h - skirt_d"
+    "edges": [
+     [
+      353.7,
+      194.0,
+      756.84
+     ]
     ],
-    "length": "leg + t",
-    "width": "t",
-    "height": "skirt_d",
-    "operation": "join",
-    "name": "BR back skirt",
-    "targets": [
-     "Riser BR"
-    ]
+    "radius": "flare_r",
+    "body": "Riser BR",
+    "name": "BR flare"
    }
   },
   {
-   "command": "solid.box",
+   "command": "solid.chamfer",
    "params": {
-    "corner": [
-     "cab_w/2",
-     "cab_d/2 - leg",
-     "cab_h - skirt_d"
+    "edges": [
+     [
+      353.7,
+      194.0,
+      898.525
+     ]
     ],
-    "length": "t",
-    "width": "leg + t",
-    "height": "skirt_d",
-    "operation": "join",
-    "name": "BR side skirt",
-    "targets": [
-     "Riser BR"
-    ]
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "cab_w/2 - side_in",
-     "cab_d/2 - leg",
-     "z1"
-    ],
-    "length": "side_in + t",
-    "width": "yb_in - key_c - cab_d/2 + leg",
-    "height": "batten_d",
-    "operation": "join",
-    "name": "BR pad",
-    "targets": [
-     "Riser BR"
-    ]
+    "distance": "1 mm",
+    "body": "Riser BR",
+    "name": "BR top chamfer"
    }
   },
   {
@@ -678,7 +398,7 @@
     "corner": [
      "-top_w/2",
      "cab_d/2 + top_back - top_d",
-     "z1 + batten_d"
+     "cab_h + rise"
     ],
     "length": "top_w",
     "width": "top_d",
@@ -694,7 +414,7 @@
     "corner": [
      "-top_w/2",
      "cab_d/2 + top_back - top_d",
-     "z1"
+     "cab_h + rise - batten_d"
     ],
     "length": "top_w",
     "width": "top_d",
@@ -710,9 +430,9 @@
    "command": "solid.box",
    "params": {
     "corner": [
-     "xi",
-     "yf_in",
-     "z1 - 1"
+     "-top_w/2 + batten_w",
+     "cab_d/2 + top_back - top_d + batten_w",
+     "cab_h + rise - batten_d - 1"
     ],
     "length": "top_w - batten_w + 1",
     "width": "top_d - 2*batten_w",
